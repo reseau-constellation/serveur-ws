@@ -1,5 +1,5 @@
 import type { IncomingMessage } from "http";
-import type TypedEmitter from "typed-emitter";
+import { TypedEmitter } from "tiny-typed-emitter";
 
 import express, { type Response } from "express";
 import { WebSocketServer } from "ws";
@@ -11,10 +11,12 @@ import {
   wordlists,
 } from "bip39";
 
-import { Constellation, client, mandataire } from "@constl/ipa";
+import { Constellation, type OptionsConstellation } from "@constl/ipa";
 
-import { attacherIpa } from "@/ipa.js";
-import EventEmitter from "events";
+import { attacherIpa } from "./ipa.js";
+import type { EnveloppeAppli } from "@constl/mandataire";
+import type { ServeurTest } from "../test/serveur.spec.ts";
+import type { Oublier } from "@constl/interface";
 
 type MessageÉvénementRequête = {
   changement: (requêtes: string[]) => void;
@@ -107,22 +109,11 @@ export const lancerServeur = async ({
   optsConstellation = {},
 }: {
   port?: number;
-  optsConstellation: client.optsConstellation | mandataire.EnveloppeIpa;
-}): Promise<{
-  fermerServeur: () => Promise<void>;
-  port: number;
-  codeSecret: string;
-  suivreRequêtes: (f: (x: string[]) => void) => () => void;
-  suivreConnexions: (f: (x: string[]) => void) => () => void;
-  approuverRequête: (id: string) => void;
-  refuserRequête: (id: string) => void;
-  révoquerAccès: (id: string) => void;
-  ipa: Constellation;
-}> => {
+  optsConstellation: OptionsConstellation | EnveloppeAppli;
+}): Promise<ServeurTest & { ipa: Constellation }> => {
   port = port || (await trouverUnPort(5000))[0];
   let requêtes: { id: string; rép: Response }[] = [];
-  const événementsRequêtes =
-    new EventEmitter() as TypedEmitter<MessageÉvénementRequête>;
+  const événementsRequêtes = new TypedEmitter<MessageÉvénementRequête>();
   const requêtesChangées = () =>
     événementsRequêtes.emit(
       "changement",
@@ -140,7 +131,7 @@ export const lancerServeur = async ({
   const serveurWs = new WebSocketServer({ noServer: true });
   const { fFermer: fermerConstellation, ipa } = attacherIpa({
     serveur: serveurWs,
-    constellation: optsConstellation,
+    constellationOuOptions: optsConstellation,
     port,
   });
 
@@ -152,10 +143,12 @@ export const lancerServeur = async ({
     }
   });
 
-  const suivreRequêtes = (f: (r: string[]) => void): (() => void) => {
+  const suivreRequêtes = (f: (r: string[]) => void): Promise<Oublier> => {
     événementsRequêtes.on("changement", f);
     f(requêtes.map((r) => r.id));
-    return () => événementsRequêtes.off("changement", f);
+    return Promise.resolve(async () => {
+      événementsRequêtes.off("changement", f);
+    });
   };
 
   const approuverRequête = (id: string) => {
@@ -188,7 +181,7 @@ export const lancerServeur = async ({
     connexion.close();
   };
 
-  const suivreConnexions = (f: (r: string[]) => void): (() => void) => {
+  const suivreConnexions = (f: (r: string[]) => void): Promise<Oublier> => {
     const fFinale = () => {
       const connexions: string[] = [];
       serveurWs.clients.forEach((c) => {
@@ -200,10 +193,10 @@ export const lancerServeur = async ({
     serveurWs.on("close", fFinale);
     fFinale();
 
-    return () => {
+    return Promise.resolve(async () => {
       serveurWs.off("connection", fFinale);
       serveurWs.off("close", fFinale);
-    };
+    });
   };
 
   // `server` is a vanilla Node.js HTTP server, so use
@@ -247,11 +240,13 @@ export const lancerServeur = async ({
     fermerServeur,
     port,
     codeSecret,
-    suivreRequêtes,
-    suivreConnexions,
-    approuverRequête,
-    refuserRequête,
-    révoquerAccès,
+    actions: {
+      suivreRequêtes,
+      suivreConnexions,
+      approuverRequête,
+      refuserRequête,
+      révoquerAccès,
+    },
     ipa,
   };
 };

@@ -1,22 +1,22 @@
 #!/usr/bin/env node
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
-import ora, { Ora } from "ora";
+import ora, { type Ora } from "ora";
 import chalk from "chalk";
 import logUpdate from "log-update";
 import fs from "fs";
 import path from "path";
 import url from "url";
 import {
-  type client,
-  type types,
   type Constellation,
-  type réseau,
+  type OptionsConstellation,
   version as versionIPA,
 } from "@constl/ipa";
+import type { ConnexionCompte } from "@constl/interface/réseau";
 
-import { lancerServeur } from "@/serveur.js";
-import { MessageBinaire, PRÉFIX_MACHINE } from "@/const.js";
+import { lancerServeur } from "./serveur.js";
+import { type MessageBinaire, PRÉFIX_MACHINE } from "./const.js";
+import type { Oublier } from "@constl/interface";
 
 process.on("unhandledRejection", (reason, _p) => {
   console.error("Rejet de promesse libre :", reason);
@@ -41,21 +41,17 @@ const envoyerMessageMachine = ({ message }: { message: MessageBinaire }) => {
 const suivreConnexions = async ({ ipa }: { ipa: Constellation }) => {
   const connexions: {
     sfip: { pair: string; adresses: string[] }[];
-    constellation: réseau.statutMembre[];
+    constellation: ConnexionCompte[];
     monId?: string;
   } = {
     sfip: [],
     constellation: [],
   };
 
-  let maintenant = Date.now();
   const fFinale = () => {
     const nConnexionsSfip = connexions.sfip.length;
     const nConnexionsMembres = connexions.constellation.filter(
-      (c) =>
-        c.infoMembre.idCompte !== connexions.monId &&
-        c.vuÀ &&
-        maintenant - c.vuÀ <= 10000,
+      (c) => c.idCompte !== connexions.monId,
     ).length;
 
     logUpdate(
@@ -66,23 +62,19 @@ const suivreConnexions = async ({ ipa }: { ipa: Constellation }) => {
     );
   };
 
-  const intervaleMaintenant = setInterval(
-    () => (maintenant = Date.now()),
-    1000,
-  );
-  const oublierMaintenant = () => clearInterval(intervaleMaintenant);
-
-  const oublierMonId = await ipa.suivreIdCompte({
-    f: (id) => (connexions.monId = id),
+  const oublierMonId = await ipa.compte.suivreIdCompte({
+    f: (id) => {
+      connexions.monId = id;
+    },
   });
-  const oublierConnexionsSFIP = await ipa.réseau.suivreConnexionsPostesSFIP({
+  const oublierConnexionsSFIP = await ipa.réseau.suivreConnexionsLibp2p({
     f: (x) => {
       connexions.sfip = x;
       fFinale();
     },
   });
   const oublierConnexionsConstellation =
-    await ipa.réseau.suivreConnexionsMembres({
+    await ipa.réseau.suivreConnexionsComptes({
       f: (x) => {
         connexions.constellation = x;
         fFinale();
@@ -90,7 +82,6 @@ const suivreConnexions = async ({ ipa }: { ipa: Constellation }) => {
     });
   return async () => {
     await Promise.all([
-      oublierMaintenant(),
       oublierMonId(),
       oublierConnexionsSFIP(),
       oublierConnexionsConstellation(),
@@ -120,6 +111,11 @@ yargs(hideBin(process.argv))
           describe: "Le dossier du compte Constellation.",
           type: "string",
         })
+        .option("mode", {
+          describe: "Mode développement ou production.",
+          choices: ["prod", "dév"] as const,
+          default: "prod" as const,
+        })
         .option("machine", {
           alias: "m",
           describe: "Mode communication machine.",
@@ -128,8 +124,7 @@ yargs(hideBin(process.argv))
     },
     async (argv) => {
       let roue: Ora | undefined = undefined;
-      let oublierConnexions: types.schémaFonctionOublier | undefined =
-        undefined;
+      let oublierConnexions: Oublier | undefined = undefined;
 
       if (argv.machine) {
         envoyerMessageMachine({ message: { type: "LANÇAGE NŒUD" } });
@@ -137,9 +132,14 @@ yargs(hideBin(process.argv))
         roue = ora(chalk.yellow(`Initialisation du nœud`)); // .start()
       }
 
-      const optsConstellation: client.optsConstellation = {
-        dossier: argv.dossier,
+      const optsConstellation: OptionsConstellation = {
         sujetRéseau: argv.sujet,
+        options: {
+          mode: argv.mode,
+        },
+        services: {
+          dossier: { dossier: argv.dossier },
+        },
       };
 
       const { port, codeSecret, fermerServeur, ipa } = await lancerServeur({

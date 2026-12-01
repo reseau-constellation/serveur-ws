@@ -166,7 +166,7 @@ Et nous recevrons une réponse comme tel :
 {
   "type": "action",
   "idRequête": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
-  "résultat": "/orbitdb/..."
+  "résultat": "/constl/bds/orbitdb/..."
 }
 ```
 
@@ -175,8 +175,8 @@ Les fonctions qui suivent les résultats d'une requête à travers le temps, plu
 
 
 ```TypeScript
-const idDeMaVariable = "/orbitdb/..."  // Selon la variable qui vous intéresse ; générée par `client.variables.créerVariable`
-const fOublier = await client.variables.suivreNomsVariable({ idRequête: idDeMaVariable, f: console.log });
+const idDeMaVariable = "/constl/variables/orbitdb/..."  // Selon la variable qui vous intéresse ; générée par `client.variables.créerVariable`
+const fOublier = await client.variables.suivreNoms({ idVariable: idDeMaVariable, f: console.log });
 
 // Annuler le suivi
 await fOublier();
@@ -191,8 +191,8 @@ const idRequête = uuidv4();
 const message: MessageSuivrePourTravailleur = {
   type: "suivre",
   idRequête,
-  fonction: ["variables", "suivreNomsVariable"],
-  args: { idRequête: idDeMaVariable },
+  fonction: ["variables", "suivreNoms"],
+  args: { idVariable: idDeMaVariable },
   nomArgFonction: "f",  // Nom de l'argument correspondant à la fonction de suivi
 }
 
@@ -233,13 +233,13 @@ const message: MessageRetourPourTravailleur = {
 Une recherche s'éffectue de manière similaire à un suivi, mais elle retourne également une fonction pour changer le nombre de résultats désirés.
 
 ```TypeScript
-const { fOublier, fChangerN } = await client.recherche.rechercherBdSelonNom({ nomBd: "météo", f: console.log, nRésultatsDésirés: 30 });
+const { oublier, n } = await client.bds.recherche.delonNom({ nomBd: "météo", f: console.log, nRésultatsDésirés: 30 });
 
 // Demander plus de résultats
-await fChangerN(40);
+await n(40);
 
 // Annuler la recherche
-await fOublier();
+await oublier();
 ```
 
 Pour invoquer la même fonction par le serveur, nous enverrons le message suivant :
@@ -251,7 +251,7 @@ const idRequête = uuidv4();
 const message: MessageSuivrePourTravailleur = {
   type: "suivre",
   idRequête,
-  fonction: ["recherche", "rechercherBdSelonNom"],
+  fonction: ["bds", "recherche", "selonNom"],
   args: { nomBd: "météo", nRésultatsDésirés: 30 },
   nomArgFonction: "f",  // Nom de l'argument correspondant à la fonction de suivi
 }
@@ -264,7 +264,7 @@ Et nous recevrons une réponse comme tel lorsque la recherche est amorcée :
 {
   "type": "suivrePrêt",
   "idRequête": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
-  "fonctions": ["fOublier", "fChangerN"]
+  "fonctions": ["oublier", "n"]
 }
 ```
 
@@ -273,7 +273,7 @@ Pour changer le nombre de résultats désirés, il suffit d'envoyer un message c
 const message: MessageRetourPourTravailleur = {
   type: "retour",
   idRequête,
-  fonction: "fChangerN",
+  fonction: "n",
   args: [40]
 }
 

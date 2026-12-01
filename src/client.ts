@@ -6,12 +6,12 @@ import axios from "axios";
 import {
   générerMandataire,
   Mandatairifiable,
-  MandataireConstellation,
-  MessageErreurDIpa,
-  MessagePourIpa,
+  type MandataireConstellation,
+  type MessageErreurDIpa,
+  type MessagePourIpa,
 } from "@constl/mandataire";
 
-import type { Constellation, client } from "@constl/ipa";
+import type { Constellation } from "@constl/ipa";
 
 export class MandataireClientWS extends Mandatairifiable {
   connexion: ws.WebSocket;
@@ -34,6 +34,11 @@ export class MandataireClientWS extends Mandatairifiable {
     };
   }
 
+  estFermé() {
+    const { readyState, CLOSED, CLOSING } = this.connexion;
+    return super.estFermé() || readyState === CLOSED || readyState === CLOSING;
+  }
+
   envoyerMessageÀIpa(message: MessagePourIpa): void {
     this.connexion.send(JSON.stringify(message));
   }
@@ -50,7 +55,7 @@ export const lancerClient = async ({
   port: number;
   codeSecret: string;
 }): Promise<{
-  client: MandataireConstellation<client.Constellation>;
+  client: MandataireConstellation<Constellation>;
   fermerClient: () => void;
 }> => {
   const connexion = new ws.WebSocket(

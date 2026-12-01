@@ -1,10 +1,7 @@
 export const PRÉFIX_MACHINE = "MESSAGE MACHINE :";
 
 export type MessageBinaire =
-  | MessageLançageNœud
-  | MessageNœudPrêt
-  | MessageOnFerme
-  | MessageNœudFermé;
+  MessageLançageNœud | MessageNœudPrêt | MessageOnFerme | MessageNœudFermé;
 
 export type MessageLançageNœud = {
   type: "LANÇAGE NŒUD";

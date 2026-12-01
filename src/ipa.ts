@@ -1,22 +1,23 @@
 import { v4 as uuidv4 } from "uuid";
-import ws from "ws";
+import { WebSocket, type Server } from "ws";
 
-import { Constellation, client, mandataire } from "@constl/ipa";
+import { Constellation, type OptionsConstellation } from "@constl/ipa";
 import {
-  ErreurMandataire,
+  EnveloppeAppli,
+  type ErreurMandataire,
   Mandatairifiable,
-  MessageDIpa,
-  MessageErreurDIpa,
-  MessagePourIpa,
+  type MessageDIpa,
+  type MessageErreurDIpa,
+  type MessagePourIpa,
   générerMandataire,
 } from "@constl/mandataire";
 
 let n = 0;
-const prises: { [key: string]: ws.WebSocket } = {};
+const prises: { [key: string]: WebSocket } = {};
 
 class Mandataire extends Mandatairifiable {
-  ipa: mandataire.EnveloppeIpa;
-  constructor({ ipa }: { ipa: mandataire.EnveloppeIpa }) {
+  ipa: EnveloppeAppli;
+  constructor({ ipa }: { ipa: EnveloppeAppli }) {
     super();
     this.ipa = ipa;
     this.ipa.connecterÉcouteurs({
@@ -36,11 +37,7 @@ class Mandataire extends Mandatairifiable {
   }
 }
 
-const connecterÀWs = ({
-  ipa,
-}: {
-  ipa: mandataire.EnveloppeIpa;
-}): (() => void) => {
+const connecterÀWs = ({ ipa }: { ipa: EnveloppeAppli }): (() => void) => {
   return ipa.connecterÉcouteurs({
     fMessage,
     fErreur,
@@ -49,8 +46,8 @@ const connecterÀWs = ({
 
 const obtPrisesRéponseMessage = (
   idMessage?: string,
-): { prise: ws.WebSocket; idMessage?: string }[] => {
-  let prisesFinales: { prise: ws.WebSocket; idMessage?: string }[] = [];
+): { prise: WebSocket; idMessage?: string }[] => {
+  let prisesFinales: { prise: WebSocket; idMessage?: string }[] = [];
   let idRequête: string;
 
   if (idMessage) {
@@ -100,18 +97,18 @@ const fErreur = (e: ErreurMandataire) => {
 
 export const attacherIpa = ({
   serveur,
-  constellation = {},
+  constellationOuOptions = {},
   port,
 }: {
-  serveur: ws.Server;
-  constellation?: client.optsConstellation | mandataire.EnveloppeIpa;
+  serveur: Server;
+  constellationOuOptions?: OptionsConstellation | EnveloppeAppli;
   port: number;
 }): { fFermer: () => Promise<void>; ipa: Constellation } => {
-  let ipa: mandataire.EnveloppeIpa;
+  let ipa: EnveloppeAppli;
   let fFermer: () => Promise<void>;
 
-  if (constellation instanceof mandataire.EnveloppeIpa) {
-    ipa = constellation;
+  if (constellationOuOptions instanceof EnveloppeAppli) {
+    ipa = constellationOuOptions;
     const déconnecterDeWs = connecterÀWs({ ipa });
 
     ipa.gérerMessage({
@@ -124,13 +121,22 @@ export const attacherIpa = ({
     // On ne ferme pas l'instance Constellation si elle a été fournie de l'extérieur
     fFermer = async () => déconnecterDeWs();
   } else {
-    constellation.messageVerrou = JSON.stringify({ port });
-    ipa = new mandataire.EnveloppeIpa(fMessage, fErreur, {
-      ...constellation,
-    });
+    ipa = new EnveloppeAppli(
+      fMessage,
+      fErreur,
+      () => new Constellation(constellationOuOptions),
+    );
+
     fFermer = async () => {
       await ipa.fermer();
     };
+
+    ipa.gérerMessage({
+      type: "action",
+      idRequête: uuidv4(),
+      fonction: ["spécifierMessageVerrou"],
+      args: { port },
+    });
   }
 
   serveur.on("connection", (prise) => {

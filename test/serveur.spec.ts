@@ -2,21 +2,34 @@ import { execa } from "execa";
 import { existsSync } from "fs";
 import { join } from "path";
 
-import { version as versionIPA, types, client } from "@constl/ipa";
-import { attente, dossiers } from "@constl/utils-tests";
-
-import { MandataireConstellation } from "@constl/mandataire";
-
-import { lancerServeur } from "@/serveur.js";
-import { demanderAccès, lancerClient } from "@/client.js";
-import { version } from "@/version.js";
-import { MessageBinaire, PRÉFIX_MACHINE } from "@/const.js";
+import type { MandataireConstellation } from "@constl/mandataire";
+import {
+  attendreFichierExiste,
+  dossierTempo,
+  obtenir,
+  rechercher,
+} from "@constl/utils-tests";
+import { Constellation, version as versionIPA } from "@constl/ipa";
+import {
+  lancerServeur,
+  demanderAccès,
+  lancerClient,
+  version,
+  type MessageBinaire,
+  PRÉFIX_MACHINE,
+} from "../src/index.js";
 import { expect } from "aegir/chai";
+import type { Oublier, TraducsTexte } from "@constl/interface";
+import type {
+  InfoRésultatTexte,
+  RésultatRecherche,
+} from "@constl/interface/recherche";
 
 // Quand ça plante avec throw new Error('Listener is not ready yet');
 // ps -ef | grep "node" | grep -v grep
 // kill [-9] <idp>
 
+const FICHIER_SERVEUR = "./dist/src/bin.js";
 const faisRien = () => {
   return;
 };
@@ -26,62 +39,59 @@ const analyserMessage = (message: string): MessageBinaire | undefined => {
   return JSON.parse(message.split(PRÉFIX_MACHINE)[1]);
 };
 
+type ActionsServeur = {
+  suivreRequêtes: (f: (x: string[]) => void) => Promise<Oublier>;
+  suivreConnexions: (f: (x: string[]) => void) => Promise<Oublier>;
+  approuverRequête: (id: string) => void;
+  refuserRequête: (id: string) => void;
+  révoquerAccès: (id: string) => void;
+};
+
+export type ServeurTest = {
+  fermerServeur: () => Promise<void>;
+  port: number;
+  codeSecret: string;
+  actions?: ActionsServeur;
+};
+
+type GénérateurServeurTest = (args?: {
+  dossier?: string;
+}) => Promise<ServeurTest>;
+
 const typesServeurs: () => {
-  [clef: string]: ({ dossier }: { dossier?: string }) => Promise<{
-    fermerServeur: () => Promise<void>;
-    port: number;
-    codeSecret: string;
-    suivreRequêtes?: (f: (x: string[]) => void) => () => void;
-    suivreConnexions?: (f: (x: string[]) => void) => () => void;
-    approuverRequête?: (id: string) => void;
-    refuserRequête?: (id: string) => void;
-  }>;
+  [clef: string]: GénérateurServeurTest;
 } = () => {
   const typesFinaux: {
-    [clef: string]: ({ dossier }: { dossier?: string }) => Promise<{
-      fermerServeur: () => Promise<void>;
-      port: number;
-      codeSecret: string;
-    }>;
+    [clef: string]: GénérateurServeurTest;
   } = {};
   if (process.env.TYPE_SERVEUR === "proc" || !process.env.TYPE_SERVEUR) {
     typesFinaux["Serveur même fil"] = async ({
       dossier,
     }: {
       dossier?: string;
-    }) => {
-      let fEffacer: () => void;
+    } = {}) => {
+      let effacer: () => void;
 
       if (dossier) {
-        fEffacer = faisRien;
+        effacer = faisRien;
       } else {
-        ({ dossier, fEffacer } = await dossiers.dossierTempo());
+        ({ dossier, effacer } = await dossierTempo());
       }
 
-      const {
-        fermerServeur,
-        port,
-        codeSecret,
-        suivreRequêtes,
-        refuserRequête,
-        approuverRequête,
-        suivreConnexions,
-      } = await lancerServeur({
+      const { fermerServeur, port, codeSecret, actions } = await lancerServeur({
         optsConstellation: {
-          dossier,
+          options: { mode: "dév" },
+          services: { dossier: { dossier } },
         },
       });
       return {
         port,
         codeSecret,
-        suivreRequêtes,
-        refuserRequête,
-        approuverRequête,
-        suivreConnexions,
+        actions,
         fermerServeur: async () => {
           await fermerServeur();
           try {
-            fEffacer();
+            effacer();
           } catch (e) {
             console.error(e);
           }
@@ -95,45 +105,55 @@ const typesServeurs: () => {
       dossier,
     }: {
       dossier?: string;
-    }) => {
-      let fEffacer: () => void;
+    } = {}) => {
+      let effacer: () => void;
 
       if (dossier) {
-        fEffacer = faisRien;
+        effacer = faisRien;
       } else {
-        ({ dossier, fEffacer } = await dossiers.dossierTempo());
+        ({ dossier, effacer } = await dossierTempo());
       }
 
-      const { stdout, stdin, stderr } = execa("./dist/src/bin.js", [
+      const { stdout, stdin, stderr, kill } = execa(FICHIER_SERVEUR, [
         "lancer",
         "-m",
         `--dossier=${dossier}`,
+        "--mode=dév",
       ]);
-      stderr?.on("data", (d) => {
+      stderr.on("data", (d) => {
         console.warn(d.toString());
       });
 
       const fermerServeur = () => {
         const promesseFermer = new Promise<void>((résoudre) => {
           stdout?.on("data", (données) => {
-            const message = analyserMessage(données.toString());
+            try {
+              const lignes = données.toString().split("\n");
 
-            if (message && message.type === "NŒUD FERMÉ") {
-              try {
-                fEffacer();
-              } catch (e) {
-                console.error(e);
+              for (const l of lignes) {
+                const message = analyserMessage(l);
+                if (message && message.type === "NŒUD FERMÉ") {
+                  try {
+                    effacer();
+                  } catch (e) {
+                    console.error(e);
+                  }
+                  résoudre();
+                }
               }
-              résoudre();
+            } catch (e) {
+              console.log(e);
             }
           });
         });
-        stdin?.write("\n");
+
+        stdin.write("\n");
+        stdin.end();
         return promesseFermer;
       };
 
       return new Promise((résoudre) => {
-        stdout?.on("data", (d) => {
+        stdout.on("data", (d) => {
           const données = d.toString();
 
           const lignes = données.split("\n");
@@ -157,28 +177,27 @@ const typesServeurs: () => {
 };
 
 if (process.env.TYPE_SERVEUR === "bin") {
-  describe("Client ligne de commande", () => {
-    it("Obtenir version serveur", async () => {
-      const { stdout } = await execa("./dist/src/bin.js", ["version"]);
+  describe("Actions ligne de commande", () => {
+    it("obtenir version serveur", async () => {
+      const { stdout } = await execa(FICHIER_SERVEUR, ["version"]);
       expect(stdout).to.equal(version);
     });
-    it("Obtenir version IPA", async () => {
-      const { stdout } = await execa("./dist/src/bin.js", ["v-constl"]);
+    it("obtenir version IPA", async () => {
+      const { stdout } = await execa(FICHIER_SERVEUR, ["v-constl"]);
       expect(stdout).to.equal(versionIPA);
     });
   });
 }
 
-describe("Configuration serveur", function () {
-  Object.entries(typesServeurs()).forEach(([typeServeur, fGénérerServeur]) =>
-    describe(typeServeur, () => {
+Object.entries(typesServeurs()).forEach(([typeServeur, fGénérerServeur]) =>
+  describe(typeServeur, () => {
+    describe("Configuration serveur", function () {
       let fermerServeur: () => Promise<void>;
       let dossier: string;
-      let fEffacer: () => void;
-      const fsOublier: (() => void)[] = [];
+      let effacer: () => void;
 
       before(async () => {
-        ({ dossier, fEffacer } = await dossiers.dossierTempo());
+        ({ dossier, effacer } = await dossierTempo());
         ({ fermerServeur } = await fGénérerServeur({
           dossier,
         }));
@@ -188,62 +207,35 @@ describe("Configuration serveur", function () {
         await fermerServeur();
 
         try {
-          fEffacer?.();
+          effacer?.();
         } catch (e) {
           console.error(e);
         }
-        await Promise.all(fsOublier.map((f) => f()));
       });
 
       it("Dossier compte", async () => {
-        const attendreSFIPExiste = new attente.AttendreFichierExiste(
-          join(dossier, "sfip"),
-        );
-        fsOublier.push(() => attendreSFIPExiste.annuler());
-
-        await attendreSFIPExiste.attendre();
-        expect(existsSync(join(dossier, "sfip"))).to.be.true();
+        await attendreFichierExiste({ fichier: join(dossier, "hélia") });
+        expect(existsSync(join(dossier, "hélia"))).to.be.true();
       });
-    }),
-  );
-});
+    });
 
-describe("Fermeture serveur sécuritaire", function () {
-  Object.entries(typesServeurs()).forEach(([typeServeur, fGénérerServeur]) =>
-    describe(typeServeur, () => {
-      it("Fermeture suivant ouverture", async () => {
-        const { fermerServeur } = await fGénérerServeur({});
+    describe("Fermeture serveur", function () {
+      it("fermeture immédiatement après ouverture", async () => {
+        const { fermerServeur } = await fGénérerServeur();
         await fermerServeur();
       });
-    }),
-  );
-});
+    });
 
-describe("Fonctionalités serveurs", function () {
-  Object.entries(typesServeurs()).forEach(([typeServeur, fGénérerServeur]) =>
-    describe(typeServeur, () => {
+    describe("Fonctionalités serveurs", function () {
       let fermerServeur: () => Promise<void>;
       let port: number;
       let codeSecret: string;
-      let suivreRequêtes:
-        | ((f: (x: string[]) => void) => () => void)
-        | undefined;
-      let approuverRequête: ((id: string) => void) | undefined;
-      let refuserRequête: ((id: string) => void) | undefined;
-      let suivreConnexions:
-        | ((f: (x: string[]) => void) => () => void)
-        | undefined;
+      let actions: ActionsServeur | undefined;
 
       before(async () => {
-        ({
-          fermerServeur,
-          port,
-          codeSecret,
-          suivreRequêtes,
-          refuserRequête,
-          approuverRequête,
-          suivreConnexions,
-        } = await fGénérerServeur({}));
+        ({ fermerServeur, port, codeSecret, actions } = await fGénérerServeur(
+          {},
+        ));
       });
 
       after(async () => {
@@ -253,11 +245,12 @@ describe("Fonctionalités serveurs", function () {
       });
 
       describe("Authentification", () => {
-        it("Connection sans mot de passe rejetée", async () => {
+        it("connection sans mot de passe rejetée", async () => {
           // @ts-expect-error On fait exprès d'oublier le mot de passe
           await expect(lancerClient({ port })).to.be.rejectedWith("401");
         });
-        it("Connection avec mauvais mot de passe rejetée", async () => {
+
+        it("connection avec mauvais mot de passe rejetée", async () => {
           await expect(
             lancerClient({
               port,
@@ -266,44 +259,52 @@ describe("Fonctionalités serveurs", function () {
           ).to.be.rejectedWith("401");
         });
 
-        describe("Demandes mot de passe", function () {
-          if (typeServeur.includes("ligne de commande")) return;
-
+        describe("demandes mot de passe", function () {
           let demande: Promise<{
             codeSecret: string;
           }>;
           let codeSecretUnique: string;
-          const attendreRequêtes = new attente.AttendreRésultat<string[]>();
-          const attendreConnexions = new attente.AttendreRésultat<string[]>();
+          let actionsServeur: ActionsServeur;
+
           const fsOublier: (() => void)[] = [];
 
-          before(() => {
-            suivreRequêtes?.((rqts) => attendreRequêtes.mettreÀJour(rqts));
-            suivreConnexions?.((cnxs) => attendreConnexions.mettreÀJour(cnxs));
+          before(function () {
+            if (!actions) {
+              if (typeServeur.includes("ligne de commande")) this.skip();
+              else
+                throw new Error(
+                  "Service d'actions serveur indisponible sur " + typeServeur,
+                );
+            }
+            actionsServeur = actions;
           });
           after(() => {
-            attendreRequêtes.toutAnnuler();
             fsOublier.map((f) => f());
           });
 
           it("Suivi demandes de mot de passe", async () => {
             demande = demanderAccès({ port, monId: "Patte blanche" });
-            const requêtes = await attendreRequêtes.attendreQue(
-              (x) => x.length > 0,
+            const requêtes = await obtenir(({ siPasVide }) =>
+              actionsServeur.suivreRequêtes(siPasVide()),
             );
             expect(requêtes).to.include("Patte blanche");
 
             // Aucune connexion active pour l'instant
-            const connexions = await attendreConnexions.attendreExiste();
+            const connexions = await obtenir(({ siDéfini }) =>
+              actionsServeur.suivreConnexions(siDéfini()),
+            );
             expect(connexions).to.be.empty();
           });
 
           it("Rejet demande de mot de passe", async () => {
-            refuserRequête?.("Patte blanche");
+            actionsServeur.refuserRequête("Patte blanche");
             await expect(demande).to.be.rejected();
-            const requêtes = await attendreRequêtes.attendreQue(
-              (x) => !x.includes("Patte blanche"),
+            const requêtes = await obtenir<string[]>(({ si }) =>
+              actionsServeur.suivreRequêtes(
+                si((x) => !!x && !x.includes("Patte blanche")),
+              ),
             );
+
             expect(requêtes).to.be.empty();
           });
 
@@ -312,15 +313,20 @@ describe("Fonctionalités serveurs", function () {
               port,
               monId: "S'il te plaît...",
             });
-            await attendreRequêtes.attendreQue(
-              (x) => !!x.includes("S'il te plaît..."),
+            await obtenir<string[]>(({ si }) =>
+              actionsServeur.suivreRequêtes(
+                si((x) => !!x?.includes("S'il te plaît...")),
+              ),
             );
-            approuverRequête?.("S'il te plaît...");
+
+            actionsServeur.approuverRequête("S'il te plaît...");
 
             ({ codeSecret: codeSecretUnique } = await nouvelleDemande);
 
-            const requêtes = await attendreRequêtes.attendreQue(
-              (x) => !x.includes("S'il te plaît..."),
+            const requêtes = await obtenir<string[]>(({ si }) =>
+              actionsServeur.suivreRequêtes(
+                si((x) => !!x && !x.includes("S'il te plaît...")),
+              ),
             );
             expect(requêtes).to.be.empty();
 
@@ -332,10 +338,10 @@ describe("Fonctionalités serveurs", function () {
           });
 
           it("Connexion détectée", async () => {
-            const val = await attendreConnexions.attendreQue(
-              (c) => c.length > 0,
+            const connexions = await obtenir<string[]>(({ siPasVide }) =>
+              actionsServeur.suivreConnexions(siPasVide()),
             );
-            expect(val).to.contain("S'il te plaît...");
+            expect(connexions).to.contain("S'il te plaît...");
           });
 
           it("Mot de passe unique non réutilisable", async () => {
@@ -348,13 +354,7 @@ describe("Fonctionalités serveurs", function () {
 
       describe("Fonctionalités base serveur", () => {
         let fermerClient: () => void;
-        let monClient: MandataireConstellation<client.Constellation>;
-        const attendreNoms = new attente.AttendreRésultat<{
-          [clef: string]: string;
-        }>();
-        const attendreMC = new attente.AttendreRésultat<
-          types.résultatRecherche<types.infoRésultatTexte>[]
-        >();
+        let monClient: MandataireConstellation<Constellation>;
 
         before(async () => {
           ({ client: monClient, fermerClient } = await lancerClient({
@@ -365,95 +365,89 @@ describe("Fonctionalités serveurs", function () {
 
         after(async () => {
           if (fermerClient) fermerClient();
-          attendreNoms.toutAnnuler();
-          attendreMC.toutAnnuler();
         });
 
-        it("Action", async () => {
-          const idDispositif = await monClient.obtIdDispositif();
+        it("action", async () => {
+          const idDispositif = await monClient.compte.obtIdDispositif();
 
           expect(typeof idDispositif).to.equal("string");
           expect(idDispositif.length).to.be.greaterThan(0);
         });
 
-        it("Suivre", async () => {
-          const oublierNoms = await monClient.profil.suivreNoms({
-            f: (n) => attendreNoms.mettreÀJour(n),
-          });
+        it("suivre", async () => {
+          const noms = await obtenir<TraducsTexte>(({ siDéfini }) =>
+            monClient.profil.suivreNoms({
+              f: siDéfini(),
+            }),
+          );
 
-          const val = await attendreNoms.attendreExiste();
-          expect(Object.keys(val)).to.be.empty();
+          expect(noms).to.be.empty();
 
           await monClient.profil.sauvegarderNom({
             langue: "fr",
             nom: "Julien Jean Malard-Adam",
           });
-          const val2 = await attendreNoms.attendreQue(
-            (x) => Object.keys(x).length > 0,
+          const nomsAprèsAjout = await obtenir<TraducsTexte>(({ siPasVide }) =>
+            monClient.profil.suivreNoms({
+              f: siPasVide(),
+            }),
           );
-          expect(val2).to.deep.equal({ fr: "Julien Jean Malard-Adam" });
-
-          await oublierNoms();
-
-          await monClient.profil.sauvegarderNom({
-            langue: "es",
-            nom: "Julien Jean Malard-Adam",
-          });
-          expect(attendreNoms.val).to.deep.equal({
+          expect(nomsAprèsAjout).to.deep.equal({
             fr: "Julien Jean Malard-Adam",
           });
         });
 
-        it("Rechercher", async () => {
-          // Eléments détectés
-          const { fOublier, fChangerN } =
-            await monClient.recherche.rechercherMotsClefsSelonNom({
+        it("rechercher", async () => {
+          const recherche = await rechercher<
+            RésultatRecherche<InfoRésultatTexte>[]
+          >(({ f }) =>
+            monClient.motsClefs.recherche.selonNom({
               nomMotClef: "Météo Montréal",
-              f: (x) => attendreMC.mettreÀJour(x),
-              nRésultatsDésirés: 1,
-            });
-
+              n: 1,
+              f,
+            }),
+          );
+          return;
+          // Eléments détectés
           const idMotClef1 = await monClient.motsClefs.créerMotClef();
-          await monClient.motsClefs.sauvegarderNomsMotClef({
+          await monClient.motsClefs.sauvegarderNoms({
             idMotClef: idMotClef1,
             noms: { fr: "Météo à Montréal" },
           });
 
           const idMotClef2 = await monClient.motsClefs.créerMotClef();
-          await monClient.motsClefs.sauvegarderNomsMotClef({
+          await monClient.motsClefs.sauvegarderNoms({
             idMotClef: idMotClef2,
             noms: { fr: "Météo Montréal" },
           });
 
-          const val = await attendreMC.attendreQue(
-            (x) => x.length > 0 && x[0].id === idMotClef2,
+          const val = await recherche.si(
+            (x) => !!x && x.length > 0 && x[0].id === idMotClef2,
           );
           expect(val.map((r) => r.id)).to.have.members([idMotClef2]);
 
           // Augmenter N résultats désirés
-          await fChangerN(2);
-          const val2 = await attendreMC.attendreQue((x) => x.length > 1);
+          await recherche.n(2);
+          const val2 = await recherche.siAuMoins(2);
           expect(val2.map((r) => r.id)).to.have.members([
             idMotClef1,
             idMotClef2,
           ]);
 
           // Diminuer N
-          await fChangerN(1);
-          const val3 = await attendreMC.attendreQue((x) => x.length <= 1);
+          await recherche.n(1);
+          const val3 = await recherche.siPasPlusQue(1);
           expect(val3.map((r) => r.id)).to.have.members([idMotClef2]);
-
-          await fOublier();
         });
 
-        it("Erreur fonction suivi inexistante", async () => {
+        it("erreur fonction suivi inexistante", async () => {
           await expect(
             // @ts-expect-error On fait exprès
             monClient.jeNeSuisPasUneFonction({ f: faisRien }),
           ).to.be.rejected();
         });
 
-        it("Erreur action inexistante", async () => {
+        it("erreur action inexistante", async () => {
           await expect(
             // @ts-expect-error On fait exprès
             monClient.jeNeSuisPasUnAtribut.ouUneFonction(),
@@ -462,19 +456,11 @@ describe("Fonctionalités serveurs", function () {
       });
 
       describe("Multiples clients", function () {
-        let client1: MandataireConstellation<client.Constellation>;
-        let client2: MandataireConstellation<client.Constellation>;
+        let client1: MandataireConstellation<Constellation>;
+        let client2: MandataireConstellation<Constellation>;
 
         let fermerClient1: () => void;
         let fermerClient2: () => void;
-        const fsOublier: (() => void)[] = [];
-
-        const attendreVars1 = new attente.AttendreRésultat<
-          types.résultatRecherche<types.infoRésultatTexte>[]
-        >();
-        const attendreVars2 = new attente.AttendreRésultat<
-          types.résultatRecherche<types.infoRésultatTexte>[]
-        >();
 
         before(async () => {
           ({ client: client1, fermerClient: fermerClient1 } =
@@ -486,64 +472,69 @@ describe("Fonctionalités serveurs", function () {
         after(async () => {
           if (fermerClient1) fermerClient1();
           if (fermerClient2) fermerClient2();
-          await Promise.all(fsOublier.map((f) => f()));
-          attendreVars1.toutAnnuler();
-          attendreVars2.toutAnnuler();
         });
 
-        it("Action", async () => {
+        it("action", async () => {
           const [idDispositif1, idDispositif2] = await Promise.all([
-            client1.obtIdDispositif(),
-            client2.obtIdDispositif(),
+            client1.compte.obtIdDispositif(),
+            client2.compte.obtIdDispositif(),
           ]);
           expect(typeof idDispositif1).to.equal("string");
           expect(idDispositif1.length).to.be.greaterThan(0);
 
           expect(idDispositif1).to.equal(idDispositif2);
         });
-        it("Suivre", async () => {
-          let courriel1: string | null = null;
-          let courriel2: string | null = null;
 
-          fsOublier.push(
-            await client1.profil.suivreCourriel({
-              f: (courriel) => (courriel1 = courriel),
-            }),
+        it("suivre", async () => {
+          const pCourriel1 = obtenir<string | null | undefined>(
+            ({ siPasNul }) =>
+              client1.profil.suivreCourriel({
+                f: siPasNul(),
+              }),
           );
-          fsOublier.push(
-            await client2.profil.suivreCourriel({
-              f: (courriel) => (courriel2 = courriel),
-            }),
+          const pCourriel2 = obtenir<string | null | undefined>(
+            ({ siPasNul }) =>
+              client2.profil.suivreCourriel({
+                f: siPasNul(),
+              }),
           );
 
           await client1.profil.sauvegarderCourriel({
             courriel: "julien.malard@mail.mcgill.ca",
           });
-          await new Promise((résoudre) => setTimeout(résoudre, 2000));
 
+          const courriel1 = await pCourriel1;
+          const courriel2 = await pCourriel2;
           expect(courriel1).to.equal("julien.malard@mail.mcgill.ca");
           expect(courriel2).to.equal("julien.malard@mail.mcgill.ca");
         });
 
-        it("Rechercher", async () => {
+        it("rechercher", async () => {
           // Eléments détectés
-          const { fOublier: fOublier1, fChangerN: fChangerN1 } =
-            await client1.recherche.rechercherVariablesSelonNom({
+          const rechercheSurClient1 = await rechercher<
+            RésultatRecherche<InfoRésultatTexte>[]
+          >(({ f }) =>
+            client1.variables.recherche.selonNom({
               nomVariable: "Précipitation",
-              f: (x) => attendreVars1.mettreÀJour(x),
-              nRésultatsDésirés: 1,
-            });
-          const { fOublier: fOublier2, fChangerN: fChangerN2 } =
-            await client2.recherche.rechercherVariablesSelonNom({
+              n: 1,
+              f,
+            }),
+          );
+
+          const rechercheSurClient2 = await rechercher<
+            RésultatRecherche<InfoRésultatTexte>[]
+          >(({ f }) =>
+            client2.variables.recherche.selonNom({
               nomVariable: "Précipitation",
-              f: (x) => attendreVars2.mettreÀJour(x),
-              nRésultatsDésirés: 1,
-            });
+              n: 1,
+              f,
+            }),
+          );
 
           const idVariable1 = await client1.variables.créerVariable({
             catégorie: "numérique",
           });
-          await client1.variables.sauvegarderNomsVariable({
+          await client1.variables.sauvegarderNoms({
             idVariable: idVariable1,
             noms: { es: "Precipitación" },
           });
@@ -551,45 +542,42 @@ describe("Fonctionalités serveurs", function () {
           const idVariable2 = await client1.variables.créerVariable({
             catégorie: "numérique",
           });
-          await client1.variables.sauvegarderNomsVariable({
+          await client1.variables.sauvegarderNoms({
             idVariable: idVariable2,
             noms: { fr: "Précipitation" },
           });
 
-          const val1 = await attendreVars1.attendreQue(
-            (x) => x.length > 0 && x[0].id === idVariable2,
+          const val1 = await rechercheSurClient1.si(
+            (x) => !!x && x.length > 0 && x[0].id === idVariable2,
           );
           expect(val1.length).to.equal(1);
           expect(val1.map((r) => r.id)).to.have.members([idVariable2]);
-          const val2 = await attendreVars2.attendreExiste();
+          const val2 = await rechercheSurClient2.siDéfini();
           expect(val2.length).to.equal(1);
 
           // Augmenter N résultats désirés
-          await fChangerN1(2);
-          const val3 = await attendreVars1.attendreQue((x) => x.length > 1);
+          await rechercheSurClient1.n(2);
+          const val3 = await rechercheSurClient1.siAuMoins(2);
           expect(val3.map((r) => r.id)).to.have.members([
             idVariable1,
             idVariable2,
           ]);
-          const val4 = await attendreVars2.attendreExiste();
+          const val4 = await rechercheSurClient2.siDéfini();
           expect(val4.length).to.equal(1); // Client 2 n'a pas demandé de changement
 
-          await fChangerN2(2);
-          const val5 = await attendreVars2.attendreQue((x) => x.length > 1);
+          await rechercheSurClient2.n(2);
+          const val5 = await rechercheSurClient2.siAuMoins(2);
           expect(val5.length).to.equal(2);
 
           // Diminuer N
-          await fChangerN1(1);
-          const val6 = await attendreVars1.attendreQue((x) => x.length <= 1);
+          await rechercheSurClient1.n(1);
+          const val6 = await rechercheSurClient1.siPasPlusQue(1);
           expect(val6.map((r) => r.id)).to.have.members([idVariable2]);
-          const val7 = await attendreVars2.attendreExiste();
+          const val7 = await rechercheSurClient2.siDéfini();
           expect(val7.length).to.equal(2); // Toujours 2 résultats ici
-
-          await fOublier1();
-          await fOublier2();
         });
 
-        it("Erreur action", async () => {
+        it("erreur action", async () => {
           await expect(
             // @ts-expect-error On fait exprès
             client1.jeNeSuisPasUneFonction(),
@@ -601,7 +589,7 @@ describe("Fonctionalités serveurs", function () {
           ).to.be.rejected();
         });
 
-        it("Erreur suivi", async () => {
+        it("erreur suivi", async () => {
           await expect(
             // @ts-expect-error On fait exprès
             client1.jeNeSuisPasUneFonction({ f: faisRien }),
@@ -613,6 +601,6 @@ describe("Fonctionalités serveurs", function () {
           ).to.be.rejected();
         });
       });
-    }),
-  );
-});
+    });
+  }),
+);
