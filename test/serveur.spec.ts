@@ -24,6 +24,7 @@ import type {
   InfoRésultatTexte,
   RésultatRecherche,
 } from "@constl/interface/recherche";
+import type { ActionsServeur, ServeurWs } from "../src/types.ts";
 
 // Quand ça plante avec throw new Error('Listener is not ready yet');
 // ps -ef | grep "node" | grep -v grep
@@ -39,24 +40,9 @@ const analyserMessage = (message: string): MessageBinaire | undefined => {
   return JSON.parse(message.split(PRÉFIX_MACHINE)[1]);
 };
 
-type ActionsServeur = {
-  suivreRequêtes: (f: (x: string[]) => void) => Promise<Oublier>;
-  suivreConnexions: (f: (x: string[]) => void) => Promise<Oublier>;
-  approuverRequête: (id: string) => void;
-  refuserRequête: (id: string) => void;
-  révoquerAccès: (id: string) => void;
-};
-
-export type ServeurTest = {
-  fermerServeur: () => Promise<void>;
-  port: number;
-  codeSecret: string;
-  actions?: ActionsServeur;
-};
-
 type GénérateurServeurTest = (args?: {
   dossier?: string;
-}) => Promise<ServeurTest>;
+}) => Promise<ServeurWs>;
 
 const typesServeurs: () => {
   [clef: string]: GénérateurServeurTest;

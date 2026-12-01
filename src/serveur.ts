@@ -15,8 +15,8 @@ import { Constellation, type OptionsConstellation } from "@constl/ipa";
 
 import { attacherIpa } from "./ipa.js";
 import type { EnveloppeAppli } from "@constl/mandataire";
-import type { ServeurTest } from "../test/serveur.spec.ts";
 import type { Oublier } from "@constl/interface";
+import type { ServeurWs } from "./types.ts";
 
 type MessageÉvénementRequête = {
   changement: (requêtes: string[]) => void;
@@ -110,7 +110,7 @@ export const lancerServeur = async ({
 }: {
   port?: number;
   optsConstellation: OptionsConstellation | EnveloppeAppli;
-}): Promise<ServeurTest & { ipa: Constellation }> => {
+}): Promise<ServeurWs & { ipa: Constellation }> => {
   port = port || (await trouverUnPort(5000))[0];
   let requêtes: { id: string; rép: Response }[] = [];
   const événementsRequêtes = new TypedEmitter<MessageÉvénementRequête>();
