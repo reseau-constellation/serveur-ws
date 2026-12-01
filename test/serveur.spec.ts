@@ -42,7 +42,7 @@ const analyserMessage = (message: string): MessageBinaire | undefined => {
 
 type GénérateurServeurTest = (args?: {
   dossier?: string;
-}) => Promise<Omit<ServeurWs, "actions"> & { actions?: ServeurWs["actions"]}>;
+}) => Promise<Omit<ServeurWs, "actions"> & { actions?: ServeurWs["actions"] }>;
 
 const typesServeurs: () => {
   [clef: string]: GénérateurServeurTest;
