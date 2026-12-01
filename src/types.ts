@@ -11,5 +11,5 @@ export type ServeurWs = {
   fermerServeur: () => Promise<void>;
   port: number;
   codeSecret: string;
-  actions?: ActionsServeur;
+  actions: ActionsServeur;
 };

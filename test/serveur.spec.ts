@@ -42,7 +42,7 @@ const analyserMessage = (message: string): MessageBinaire | undefined => {
 
 type GénérateurServeurTest = (args?: {
   dossier?: string;
-}) => Promise<ServeurWs>;
+}) => Promise<Omit<ServeurWs, "actions"> & { actions?: ServeurWs["actions"]}>;
 
 const typesServeurs: () => {
   [clef: string]: GénérateurServeurTest;
@@ -100,7 +100,7 @@ const typesServeurs: () => {
         ({ dossier, effacer } = await dossierTempo());
       }
 
-      const { stdout, stdin, stderr, kill } = execa(FICHIER_SERVEUR, [
+      const { stdout, stdin, stderr } = execa(FICHIER_SERVEUR, [
         "lancer",
         "-m",
         `--dossier=${dossier}`,
