@@ -38,6 +38,9 @@ importers:
       isomorphic-ws:
         specifier: ^5.0.0
         version: 5.0.0(ws@8.23.1(bufferutil@4.2.0))
+      it-drain:
+        specifier: ^3.0.12
+        version: 3.0.12
       log-update:
         specifier: ^6.1.0
         version: 6.1.0
