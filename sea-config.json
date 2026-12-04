@@ -1,6 +1,6 @@
 {
-    "main": "dist/bin.js",
-    "output": "bin/constl",
-    "mainFormat": "module",
-    "disableExperimentalSEAWarning": true
-  }
+  "main": "dist/bin.js",
+  "output": "bin/constl",
+  "mainFormat": "module",
+  "disableExperimentalSEAWarning": true
+}
