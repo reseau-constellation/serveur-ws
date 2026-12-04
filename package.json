@@ -14,7 +14,7 @@
   },
   "scripts": {
     "watch": "npm-watch",
-    "nettoyer": "rimraf dist",
+    "nettoyer": "rimraf dist && rimraf tsconfig.build.tsbuildinfo",
     "compiler": "pnpm versioner && pnpm nettoyer && pnpm tsc -p tsconfig.json && chmod +x ./dist/src/bin.js",
     "compiler:prod": "pnpm versioner && pnpm nettoyer && pnpm tsc -p tsconfig.build.json && chmod +x ./dist/bin.js",
     "compiler:bin": "pnpm compiler:prod && npx esbuild dist/bin.js --bundle --platform=node --outfile=bin/constl.js && node --build-sea sea-config.json ",
