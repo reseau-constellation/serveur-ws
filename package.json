@@ -35,7 +35,6 @@
     "core-js": "^3.51.0",
     "express": "^5.3.0",
     "find-free-port": "^2.0.0",
-    "iso-constants": "github:inverted-capital/iso-constants#patch-1",
     "isomorphic-ws": "^5.0.0",
     "log-update": "^6.1.0",
     "ora": "^8.2.0",
