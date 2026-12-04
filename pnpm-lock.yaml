@@ -12,8 +12,8 @@ importers:
         specifier: ^1.0.6
         version: 1.0.6
       '@constl/ipa':
-        specifier: ^2.0.6
-        version: 2.0.6(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: ^2.0.8
+        version: 2.0.8(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       axios:
         specifier: ^1.21.1
         version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
@@ -96,6 +96,9 @@ importers:
       aegir:
         specifier: ^47.2.0
         version: 47.2.0(@babel/core@7.29.16(supports-color@10.2.2))(@typescript-eslint/utils@8.74.0(eslint@9.39.5(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint-import-resolver-node@0.3.10(supports-color@10.2.2))(eslint-import-resolver-typescript@3.10.1)(supports-color@10.2.2)
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
       eslint:
         specifier: ^9.39.5
         version: 9.39.5(supports-color@10.2.2)
@@ -588,8 +591,12 @@ packages:
     resolution: {integrity: sha512-EpUEq/JBrqCtAfYx78PBv181U+/lGu4SFdAu+HG4FcF+RjCFypZoob7yai2nOon9uG5wQtjdB57j0aRUMHigNA==}
     engines: {node: '>=20'}
 
-  '@constl/ipa@2.0.6':
-    resolution: {integrity: sha512-J/xczzylrX6laAShZaZEFDSFnRePA3+QmHcuULHVOt4YD9q2bgFkyDXHkZCQ4a6fyDXzjsxsImd8/K0XBXh4rg==}
+  '@constl/interface@1.1.0':
+    resolution: {integrity: sha512-p6YwUn8JdoJp8SXEhZ8eUGb1iGzN0nK9T4+F9bTOITMhODwxmBpCORcOejPOTmv/3faWxH2fQYXjMe4TJLSzgA==}
+    engines: {node: '>=20'}
+
+  '@constl/ipa@2.0.8':
+    resolution: {integrity: sha512-jlT5AmQ9wasYtr2gD2tqvsJ41M1RhGRqS+MTWH4Mi5wqJzg0trCfwsXG71sjZePpZq3YGeYqA8hBA8SEug16fw==}
     engines: {node: '>=20'}
 
   '@constl/mandataire@3.3.3':
@@ -1242,6 +1249,9 @@ packages:
   '@helia/bitswap@4.0.20':
     resolution: {integrity: sha512-spJhbrfpgeBzkweULgimtdQv3xPMkKiZmShmtQ36lFYh0NbuegBkb1Dv7zFyQOtUdK0LJJKEBeBDLcb5StJZag==}
 
+  '@helia/bitswap@4.0.21':
+    resolution: {integrity: sha512-GXZMsyHLY554I1wKW7WPHP/q0Hpn/jtuAk9bQSaD51fdYgR3IFDEz67Nmxvitiv9ThNpAbGPnjSxoOxms0JjxA==}
+
   '@helia/delegated-routing-client@1.0.7':
     resolution: {integrity: sha512-AqhPwY8libDs4VLVibLGIz0J3MPmTi8Mx0ljEiWdYLhziU82T3AjW10qBQ3oGSDrMd6tA9lEOoviAbPL88y0OQ==}
 
@@ -1254,20 +1264,32 @@ packages:
   '@helia/http@4.0.8':
     resolution: {integrity: sha512-7XVzYzcW+ODokU21KduXmTsTZKuWEdx0hVOmLadmrB3JNm5inyI7GxEXygFFDR/2wpaBfqM42iCfDV2I+dr/Wg==}
 
+  '@helia/http@4.1.0':
+    resolution: {integrity: sha512-dVGNbdbWt22lnjIDs5sjqk0wqgbRd84TbDEt2X6g594DMxOCtHRr0rR4sc1r6wLAL0w8nEhhPfsGp/pWiKdQFA==}
+
   '@helia/interface@7.1.2':
     resolution: {integrity: sha512-wzbtRy+HbEP4Rn78Uks42U5PwioO12H2y7qiYfTkYM73qGvmmZe4JB34cQqm60fTbWOOBUB09a4coy8o7/x9Uw==}
 
   '@helia/libp2p@2.1.5':
     resolution: {integrity: sha512-DvzNxXes/WoOseUdGKH/lynpWEVr750X0+Dp6ZMr7KW4GyVtcacfnctyFCFLHXcZDSGra8OFcW375t62uXcm5Q==}
 
+  '@helia/libp2p@2.2.0':
+    resolution: {integrity: sha512-sgTSPGLhJvORztRU/wfkJddrVrL25bVtWdLbjUXmeOVJVyguwOWWglBLNG+8DKaFRvujObEmoEpizSC8Ub409g==}
+
   '@helia/trustless-gateway-client@1.0.7':
     resolution: {integrity: sha512-xmPrGUCqxQ3Fhvy3lFcFsuyixbPA9WDvYJfa8MjQ0NZuQRpL5ogMfSUnr9ey9NYYQTjY36cTM4L7bqPBwxngVw==}
+
+  '@helia/trustless-gateway-client@1.0.8':
+    resolution: {integrity: sha512-e4d0zldQepTKI7ENhsOeVjSG+Rg20kaHsxcUkiWJVIxrt+fV4JEasg9UAuBgA0ok/f8kftYYyFQTbjxz+1KX0g==}
 
   '@helia/unixfs@8.0.9':
     resolution: {integrity: sha512-LKKfjZMWiIuKM8XEU7rcwG9ht9fnaJe24puzcnfaREW8lR1cFVuuphyxvBm68sRMfZv/rkBXPLJdEdTTAtepPA==}
 
   '@helia/utils@3.0.6':
     resolution: {integrity: sha512-QEMVKSVc7NnosXmcM1opdw81cLakLJinpr3FTYCylHid+7MmP3/lHs2MSlTAvW6Tff5y/QLMKG+929qDA0zfFA==}
+
+  '@helia/utils@3.0.7':
+    resolution: {integrity: sha512-zCfHMZO4Ll4QFZNvUNR+a/jj6bRqn6qcoNDYK/LLXkuScY6cgOfuxEZCGjpvkcxYefUVN+Dx/HOxgR259scyvw==}
 
   '@hexagon/base64@2.0.4':
     resolution: {integrity: sha512-H/ZY6rGyaEuk0mwQgZ3BVi9hMjFTYpBNFbmtOuec/pPibuGhCMXd8fGtwBaO0h44FkWMurysMsDrpkJsBRmoWQ==}
@@ -2529,6 +2551,9 @@ packages:
   axios@1.22.0:
     resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
 
+  axios@1.22.0:
+    resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
+
   babel-plugin-polyfill-corejs2@0.4.17:
     resolution: {integrity: sha512-aTyf30K/rqAsNwN76zYrdtx8obu0E4KoUME29B1xj+B3WxgvWkp943vYQ+z8Mv3lw9xHXMHpvSPOBxzAkIa94w==}
     peerDependencies:
@@ -3463,13 +3488,8 @@ packages:
     resolution: {integrity: sha512-Do6BB2xzlcc/odFg+XEYyneAx4T/WfywO71yw9ePS2tVfRsf7JVR4mUeELadIeHzixkzbG5DpluiEFPi2WGfYQ==}
     engines: {node: '>=10.13.0'}
 
-  ennikkai@2.3.7:
-    resolution: {integrity: sha512-/W/hm7/fqFRPV9/7RQ4J09eB5Ibn7gGiad2cWhzDeGUfUpobMuQm5I8/8D+LD1cMYnam0FenqBlg0nQWD3no8Q==}
-    peerDependencies:
-      '@lassi-js/kili': ^0.4.1
-    peerDependenciesMeta:
-      '@lassi-js/kili':
-        optional: true
+  ennikkai@3.1.0:
+    resolution: {integrity: sha512-vrIkilPlIJGsCuHwnL+UNgKGD5M1WJX7EIj+0USF6esOrm4mVhKWHkrB5pZAoHs2PKBeH7iwSgaTOggHm2xWKA==}
 
   entities@4.5.0:
     resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
@@ -4317,6 +4337,9 @@ packages:
 
   helia@7.1.16:
     resolution: {integrity: sha512-tWqr7DC0soL0Mvi93bPGgIWeSNZYvs5ZIZjTRkuTepRufoFmvd1OOtjixRgR3dSk1x4Z1SvYtfc2fUyO3S0FCA==}
+
+  helia@7.2.0:
+    resolution: {integrity: sha512-BIo5AKEYMOWJy84GNRjlvs6z3qIOYx/Ahq1S/5D83dGKHOU/n0pjIbaUkImPT5DhciJcZP9SbGoXPfGwOkSQVg==}
 
   hermes-compiler@260318099.0.5:
     resolution: {integrity: sha512-4Gze+pGTGTUBRmnv6LtdOMo6ZzMMh3hEkvDiWzvuNL5LM0EO5YGhr8xh3fRjFaEqReUwEGjJGcGgEPFe9+E6Gw==}
@@ -8530,23 +8553,23 @@ snapshots:
 
   '@colors/colors@1.5.0': {}
 
-  '@constl/bohr-db@2.3.1(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@constl/bohr-db@2.3.1(bufferutil@4.2.0)(supports-color@10.2.2)':
     dependencies:
       '@orbitdb/core': 4.0.0
-      '@orbitdb/core-types': 2.0.0(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@orbitdb/feed-db': 2.0.0(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@orbitdb/nested-db': 2.2.0(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@orbitdb/ordered-keyvalue-db': 2.0.1(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@orbitdb/set-db': 2.2.1(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@orbitdb/core-types': 2.0.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@orbitdb/feed-db': 2.0.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@orbitdb/nested-db': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@orbitdb/ordered-keyvalue-db': 2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@orbitdb/set-db': 2.2.1(bufferutil@4.2.0)(supports-color@10.2.2)
       ajv: 8.20.0
       events: 3.3.0
-      helia: 7.1.16(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      helia: 7.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       multiformats: 14.0.8
       ts-deepmerge: 8.0.0
       uuid: 14.0.3
     transitivePeerDependencies:
       - bufferutil
-      - react-native
+      - react-native-webrtc
       - supports-color
       - utf-8-validate
 
@@ -8554,20 +8577,22 @@ snapshots:
     dependencies:
       genversion: 3.2.0
 
-  '@constl/ipa@2.0.6(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@constl/interface@1.1.0':
     dependencies:
-      '@chainsafe/libp2p-noise': 17.0.0
-      '@chainsafe/libp2p-yamux': 8.0.1
+      genversion: 3.2.0
+
+  '@constl/ipa@2.0.8(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
+    dependencies:
       '@chriscdn/promise-semaphore': 4.0.1
-      '@constl/bohr-db': 2.3.1(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@constl/interface': 1.0.6
+      '@constl/bohr-db': 2.3.1(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@constl/interface': 1.1.0
       '@constl/mandataire': 3.3.3
       '@constl/utils-ipa': 3.2.0
       '@e965/xlsx': 0.20.3
-      '@helia/bitswap': 4.0.20(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@helia/bitswap': 4.0.21(bufferutil@4.2.0)(supports-color@10.2.2)
       '@helia/delegated-routing-client': 1.0.7
       '@helia/delegated-routing-v1-http-api-client': 9.0.2
-      '@helia/libp2p': 2.1.5(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       '@helia/unixfs': 8.0.9(supports-color@10.2.2)
       '@hexagon/base64': 2.0.4
       '@ipld/dag-cbor': 11.0.0
@@ -8585,6 +8610,7 @@ snapshots:
       '@libp2p/kad-dht': 16.4.11
       '@libp2p/keychain': 6.1.11
       '@libp2p/mdns': 12.0.38
+      '@libp2p/noise': 17.0.9
       '@libp2p/peer-collections': 7.0.34
       '@libp2p/peer-id': 6.0.19
       '@libp2p/ping': 3.1.19
@@ -8596,15 +8622,16 @@ snapshots:
       '@libp2p/webrtc': 7.0.5
       '@libp2p/websockets': 10.1.27(bufferutil@4.2.0)
       '@libp2p/webtransport': 6.0.46
+      '@libp2p/yamux': 8.0.9
       '@multiformats/mafmt': 12.1.6
       '@multiformats/multiaddr': 13.0.3
       '@multiformats/multiaddr-matcher': 3.0.2
       '@noble/hashes': 2.4.0
       '@orbitdb/core': 4.0.0
-      '@orbitdb/feed-db': 2.0.0(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@orbitdb/nested-db': 2.2.0(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@orbitdb/ordered-keyvalue-db': 2.0.1(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@orbitdb/set-db': 2.2.1(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@orbitdb/feed-db': 2.0.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@orbitdb/nested-db': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@orbitdb/ordered-keyvalue-db': 2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@orbitdb/set-db': 2.2.1(bufferutil@4.2.0)(supports-color@10.2.2)
       ajv: 8.20.0
       any-signal: 4.2.0
       approx-string-match: 2.0.3
@@ -8618,17 +8645,16 @@ snapshots:
       datastore-fs: 12.0.1
       datastore-idb: 5.0.1
       detect-browser: 5.3.0
-      ennikkai: 2.3.7
+      ennikkai: 3.1.0
       env-paths: 4.0.0
       events: 3.3.0
       fast-deep-equal: 3.1.3
       file-saver: 2.0.5
       genversion: 3.2.0
       geojson-validation: 1.0.2
-      helia: 7.1.16(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      helia: 7.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       indexed-db-stream: 1.0.0
       interface-blockstore: 7.0.1
-      iso-constants: https://codeload.github.com/inverted-capital/iso-constants/tar.gz/2af6fdfb2cacaa03ebd58543703918783e62649f
       it-drain: 3.0.12
       it-length-prefixed: 11.0.1
       it-length-prefixed-stream: 3.0.1
@@ -8639,7 +8665,6 @@ snapshots:
       jszip: 3.10.2
       libp2p: 3.5.3
       lodash-es: 4.18.1
-      merge-options: 3.0.4
       multiformats: 14.0.8
       p-queue: 8.1.1
       p-retry: 8.0.1
@@ -8655,11 +8680,9 @@ snapshots:
       uuid: 14.0.3
       wherearewe: 2.0.1
     transitivePeerDependencies:
-      - '@lassi-js/kili'
       - bufferutil
       - debug
       - encoding
-      - react-native
       - react-native-webrtc
       - supports-color
       - utf-8-validate
@@ -9255,6 +9278,40 @@ snapshots:
       - supports-color
       - utf-8-validate
 
+  '@helia/bitswap@4.0.21(bufferutil@4.2.0)(supports-color@10.2.2)':
+    dependencies:
+      '@helia/interface': 7.1.2
+      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/utils': 3.0.7
+      '@libp2p/interface': 3.4.0
+      '@libp2p/logger': 6.2.17
+      '@libp2p/peer-collections': 7.0.34
+      '@libp2p/peer-id': 6.0.19
+      '@libp2p/utils': 7.4.7
+      '@multiformats/multiaddr': 13.0.3
+      any-signal: 4.2.0
+      interface-blockstore: 7.0.1
+      interface-store: 8.0.0
+      it-drain: 3.0.12
+      it-length-prefixed: 11.0.1
+      it-map: 3.1.6
+      it-pushable: 3.2.4
+      it-take: 3.0.11
+      it-to-buffer: 5.0.0
+      multiformats: 14.0.8
+      p-defer: 4.0.1
+      progress-events: 1.1.0
+      protons-runtime: 8.0.2
+      race-event: 1.6.1
+      uint8-varint: 3.0.0
+      uint8arraylist: 3.0.2
+      uint8arrays: 6.1.1
+    transitivePeerDependencies:
+      - bufferutil
+      - react-native-webrtc
+      - supports-color
+      - utf-8-validate
+
   '@helia/delegated-routing-client@1.0.7':
     dependencies:
       '@helia/delegated-routing-v1-http-api-client': 9.0.2
@@ -9293,6 +9350,13 @@ snapshots:
       '@helia/fallback-router': 1.1.2
       '@helia/interface': 7.1.2
       '@helia/trustless-gateway-client': 1.0.7
+
+  '@helia/http@4.1.0':
+    dependencies:
+      '@helia/delegated-routing-client': 1.0.7
+      '@helia/fallback-router': 1.1.2
+      '@helia/interface': 7.1.2
+      '@helia/trustless-gateway-client': 1.0.8
 
   '@helia/interface@7.1.2':
     dependencies:
@@ -9348,10 +9412,65 @@ snapshots:
       - supports-color
       - utf-8-validate
 
+  '@helia/libp2p@2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)':
+    dependencies:
+      '@helia/delegated-routing-client': 1.0.7
+      '@helia/delegated-routing-v1-http-api-client': 9.0.2
+      '@helia/interface': 7.1.2
+      '@ipshipyard/libp2p-auto-tls': 2.0.2(supports-color@10.2.2)
+      '@libp2p/autonat': 3.0.34
+      '@libp2p/bootstrap': 12.0.38
+      '@libp2p/circuit-relay-v2': 4.2.19
+      '@libp2p/config': 1.1.41
+      '@libp2p/dcutr': 3.0.34
+      '@libp2p/http': 2.0.6
+      '@libp2p/identify': 4.1.20
+      '@libp2p/interface': 3.4.0
+      '@libp2p/kad-dht': 16.4.11
+      '@libp2p/keychain': 6.1.11
+      '@libp2p/mdns': 12.0.38
+      '@libp2p/mplex': 12.0.38
+      '@libp2p/noise': 17.0.9
+      '@libp2p/peer-id': 6.0.19
+      '@libp2p/ping': 3.1.19
+      '@libp2p/tcp': 11.0.34
+      '@libp2p/tls': 3.1.17
+      '@libp2p/upnp-nat': 4.0.34
+      '@libp2p/webrtc': 7.0.5
+      '@libp2p/websockets': 10.1.27(bufferutil@4.2.0)
+      '@libp2p/yamux': 8.0.9
+      '@multiformats/multiaddr': 13.0.3
+      it-foreach: 2.1.7
+      it-map: 3.1.6
+      libp2p: 3.5.3
+      multiformats: 14.0.8
+      uint8arrays: 6.1.1
+    transitivePeerDependencies:
+      - bufferutil
+      - react-native-webrtc
+      - supports-color
+      - utf-8-validate
+
   '@helia/trustless-gateway-client@1.0.7':
     dependencies:
       '@helia/interface': 7.1.2
       '@helia/utils': 3.0.6
+      '@libp2p/utils': 7.4.7
+      '@multiformats/multiaddr': 13.0.3
+      '@multiformats/multiaddr-matcher': 3.0.2
+      '@multiformats/multiaddr-to-uri': 12.0.0
+      '@multiformats/uri-to-multiaddr': 10.0.0
+      abort-error: 1.0.2
+      birnam: 1.0.0
+      multiformats: 14.0.8
+      progress-events: 1.1.0
+      uint8arraylist: 3.0.2
+      uint8arrays: 6.1.1
+
+  '@helia/trustless-gateway-client@1.0.8':
+    dependencies:
+      '@helia/interface': 7.1.2
+      '@helia/utils': 3.0.7
       '@libp2p/utils': 7.4.7
       '@multiformats/multiaddr': 13.0.3
       '@multiformats/multiaddr-matcher': 3.0.2
@@ -9391,6 +9510,19 @@ snapshots:
       - supports-color
 
   '@helia/utils@3.0.6':
+    dependencies:
+      '@helia/interface': 7.1.2
+      '@libp2p/interface': 3.4.0
+      '@libp2p/utils': 7.4.7
+      '@multiformats/multiaddr': 13.0.3
+      it-filter: 3.1.6
+      it-to-buffer: 5.0.0
+      multiformats: 14.0.8
+      p-defer: 4.0.1
+      progress-events: 1.1.0
+      race-signal: 2.0.2
+
+  '@helia/utils@3.0.7':
     dependencies:
       '@helia/interface': 7.1.2
       '@libp2p/interface': 3.4.0
@@ -10243,15 +10375,15 @@ snapshots:
     dependencies:
       '@octokit/openapi-types': 29.0.1
 
-  '@orbitdb/core-types@2.0.0(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@orbitdb/core-types@2.0.0(bufferutil@4.2.0)(supports-color@10.2.2)':
     dependencies:
-      '@helia/libp2p': 2.1.5(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       '@libp2p/interface': 3.4.0
       multiformats: 14.0.8
       tiny-typed-emitter: 2.1.0
     transitivePeerDependencies:
       - bufferutil
-      - react-native
+      - react-native-webrtc
       - supports-color
       - utf-8-validate
 
@@ -10281,52 +10413,52 @@ snapshots:
       timeout-abort-controller: 3.0.0
       uint8arrays: 6.1.1
 
-  '@orbitdb/feed-db@2.0.0(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@orbitdb/feed-db@2.0.0(bufferutil@4.2.0)(supports-color@10.2.2)':
     dependencies:
-      '@helia/libp2p': 2.1.5(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       '@orbitdb/core': 4.0.0
-      helia: 7.1.16(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      helia: 7.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       tiny-typed-emitter: 2.1.0
     transitivePeerDependencies:
       - bufferutil
-      - react-native
+      - react-native-webrtc
       - supports-color
       - utf-8-validate
 
-  '@orbitdb/nested-db@2.2.0(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@orbitdb/nested-db@2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)':
     dependencies:
-      '@helia/libp2p': 2.1.5(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       '@orbitdb/core': 4.0.0
-      helia: 7.1.16(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      helia: 7.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       it-all: 3.0.11
       tiny-typed-emitter: 2.1.0
       ts-deepmerge: 7.0.3
     transitivePeerDependencies:
       - bufferutil
-      - react-native
+      - react-native-webrtc
       - supports-color
       - utf-8-validate
 
-  '@orbitdb/ordered-keyvalue-db@2.0.1(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@orbitdb/ordered-keyvalue-db@2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)':
     dependencies:
       '@orbitdb/core': 4.0.0
-      helia: 7.1.16(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      helia: 7.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       it-all: 3.0.11
       tiny-typed-emitter: 2.1.0
     transitivePeerDependencies:
       - bufferutil
-      - react-native
+      - react-native-webrtc
       - supports-color
       - utf-8-validate
 
-  '@orbitdb/set-db@2.2.1(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@orbitdb/set-db@2.2.1(bufferutil@4.2.0)(supports-color@10.2.2)':
     dependencies:
       '@orbitdb/core': 4.0.0
-      helia: 7.1.16(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      helia: 7.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       tiny-typed-emitter: 2.1.0
     transitivePeerDependencies:
       - bufferutil
-      - react-native
+      - react-native-webrtc
       - supports-color
       - utf-8-validate
 
@@ -11505,6 +11637,15 @@ snapshots:
       - debug
       - supports-color
 
+  axios@1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
+    dependencies:
+      follow-redirects: 1.16.3(debug@4.4.3(supports-color@10.2.2))
+      form-data: 4.0.6
+      https-proxy-agent: 5.0.1(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+
   babel-plugin-polyfill-corejs2@0.4.17(@babel/core@7.29.16(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       '@babel/compat-data': 7.29.7
@@ -12623,7 +12764,7 @@ snapshots:
       graceful-fs: 4.2.12
       tapable: 2.3.4
 
-  ennikkai@2.3.7:
+  ennikkai@3.1.0:
     dependencies:
       deepmerge: 4.3.1
       events: 3.3.0
@@ -13807,6 +13948,45 @@ snapshots:
     transitivePeerDependencies:
       - bufferutil
       - react-native
+      - supports-color
+      - utf-8-validate
+
+  helia@7.2.0(bufferutil@4.2.0)(supports-color@10.2.2):
+    dependencies:
+      '@helia/bitswap': 4.0.21(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/http': 4.1.0
+      '@helia/interface': 7.1.2
+      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/utils': 3.0.7
+      '@ipld/dag-cbor': 11.0.0
+      '@ipld/dag-json': 12.0.0
+      '@ipld/dag-pb': 4.2.0
+      '@ipshipyard/crypto': 1.1.0
+      '@ipshipyard/keychain': 1.0.2
+      '@libp2p/interface': 3.4.0
+      '@libp2p/utils': 7.4.7
+      '@multiformats/dns': 1.0.15
+      '@multiformats/multiaddr': 13.0.3
+      abort-error: 1.0.2
+      any-signal: 4.2.0
+      birnam: 1.0.0
+      blockstore-core: 7.0.1
+      cborg: 7.0.0
+      datastore-core: 12.0.1
+      interface-blockstore: 7.0.1
+      interface-datastore: 10.0.1
+      it-drain: 3.0.12
+      it-filter: 3.1.6
+      it-foreach: 2.1.7
+      it-merge: 3.0.15
+      main-event: 1.0.5
+      mortice: 3.3.1
+      multiformats: 14.0.8
+      progress-events: 1.1.0
+      uint8arrays: 6.1.1
+    transitivePeerDependencies:
+      - bufferutil
+      - react-native-webrtc
       - supports-color
       - utf-8-validate
 
