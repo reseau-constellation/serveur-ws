@@ -10,10 +10,10 @@ importers:
     dependencies:
       '@constl/interface':
         specifier: ^1.0.6
-        version: 1.0.6
+        version: 1.1.0
       '@constl/ipa':
         specifier: ^2.0.6
-        version: 2.0.6(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 2.0.7(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
       axios:
         specifier: ^1.21.1
         version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
@@ -65,7 +65,7 @@ importers:
         version: 3.3.3
       '@constl/utils-tests':
         specifier: ^2.3.4
-        version: 2.3.4(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 2.3.5(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
       '@eslint/js':
         specifier: ^9.39.5
         version: 9.39.5
@@ -565,12 +565,6 @@ packages:
   '@chainsafe/is-ip@2.1.0':
     resolution: {integrity: sha512-KIjt+6IfysQ4GCv66xihEitBjvhU/bixbbbFxdJ1sqCp4uJ0wuZiYBPhksZoy4lfaF0k9cwNzY5upEW/VWdw3w==}
 
-  '@chainsafe/libp2p-noise@17.0.0':
-    resolution: {integrity: sha512-vwrmY2Y+L1xYhIDiEpl61KHxwrLCZoXzTpwhyk34u+3+6zCAZPL3GxH3i2cs+u5IYNoyLptORdH17RKFXy7upA==}
-
-  '@chainsafe/libp2p-yamux@8.0.1':
-    resolution: {integrity: sha512-pJsqmUg1cZRJZn/luAtQaq0uLcVfExo51Rg7iRtAEceNYtsKUi/exfegnvTBzTnF1CGmTzVEV3MCLsRhqiNyoA==}
-
   '@chainsafe/netmask@2.0.0':
     resolution: {integrity: sha512-I3Z+6SWUoaljh3TBzCnCxjlUyN8tA+NAk5L6m9IxvCf1BENQTePzPMis97CoN/iMW1St3WN+AWCCRp+TTBRiDg==}
 
@@ -584,12 +578,12 @@ packages:
   '@constl/bohr-db@2.3.1':
     resolution: {integrity: sha512-fY01DbdMtdmvq3c9+PWDAD6I0eH8/dmBRAzbC32ZzLofxlNHLtkEWhVhpe7OUCW8WSy4llK5kskSR8pE7ZPfOQ==}
 
-  '@constl/interface@1.0.6':
-    resolution: {integrity: sha512-EpUEq/JBrqCtAfYx78PBv181U+/lGu4SFdAu+HG4FcF+RjCFypZoob7yai2nOon9uG5wQtjdB57j0aRUMHigNA==}
+  '@constl/interface@1.1.0':
+    resolution: {integrity: sha512-p6YwUn8JdoJp8SXEhZ8eUGb1iGzN0nK9T4+F9bTOITMhODwxmBpCORcOejPOTmv/3faWxH2fQYXjMe4TJLSzgA==}
     engines: {node: '>=20'}
 
-  '@constl/ipa@2.0.6':
-    resolution: {integrity: sha512-J/xczzylrX6laAShZaZEFDSFnRePA3+QmHcuULHVOt4YD9q2bgFkyDXHkZCQ4a6fyDXzjsxsImd8/K0XBXh4rg==}
+  '@constl/ipa@2.0.7':
+    resolution: {integrity: sha512-3hMS9Qq6anqylWTfOrUYEeePNmjbB0jWbKekvKxvH1c4mZn7Km1+EchKUJEMSIxMgSapGK8PA9VPmGz340I2cg==}
     engines: {node: '>=20'}
 
   '@constl/mandataire@3.3.3':
@@ -599,8 +593,8 @@ packages:
     resolution: {integrity: sha512-vpu5x6pNtDMg5D9GxdpqxFruMUofljxtcLVBi2nakMQIlqqJsdP6ttUpO4LfjFq/mbj8x6+sepCIA3r45IgEvQ==}
     engines: {node: '>=20'}
 
-  '@constl/utils-tests@2.3.4':
-    resolution: {integrity: sha512-x7jzqVLW1IiHUbwO1JUaRgUoQP3lyc1h2HAFEwfrBNhhChqQNeMaYC/mOa7zF550GfF5ZUqHHkr5xLKyTg7vfA==}
+  '@constl/utils-tests@2.3.5':
+    resolution: {integrity: sha512-pJtXtsEoZk917MVvMSojfWN44uiU6XprBU0CNiASts1VqLgBzwJrT+3w07UzAE+TaZR/qn+Aw7aWs99dp8V1gA==}
     engines: {node: '>=20'}
 
   '@cspell/cspell-bundled-dicts@10.6.0':
@@ -8499,29 +8493,6 @@ snapshots:
 
   '@chainsafe/is-ip@2.1.0': {}
 
-  '@chainsafe/libp2p-noise@17.0.0':
-    dependencies:
-      '@chainsafe/as-chacha20poly1305': 0.1.0
-      '@chainsafe/as-sha256': 1.2.5
-      '@libp2p/crypto': 5.2.1
-      '@libp2p/interface': 3.4.0
-      '@libp2p/peer-id': 6.0.19
-      '@libp2p/utils': 7.4.7
-      '@noble/ciphers': 2.4.0
-      '@noble/curves': 2.4.0
-      '@noble/hashes': 2.4.0
-      protons-runtime: 5.6.0
-      uint8arraylist: 2.4.9
-      uint8arrays: 5.1.1
-      wherearewe: 2.0.1
-
-  '@chainsafe/libp2p-yamux@8.0.1':
-    dependencies:
-      '@libp2p/interface': 3.4.0
-      '@libp2p/utils': 7.4.7
-      race-signal: 2.0.2
-      uint8arraylist: 2.4.9
-
   '@chainsafe/netmask@2.0.0':
     dependencies:
       '@chainsafe/is-ip': 2.1.0
@@ -8550,17 +8521,15 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@constl/interface@1.0.6':
+  '@constl/interface@1.1.0':
     dependencies:
       genversion: 3.2.0
 
-  '@constl/ipa@2.0.6(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@constl/ipa@2.0.7(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
-      '@chainsafe/libp2p-noise': 17.0.0
-      '@chainsafe/libp2p-yamux': 8.0.1
       '@chriscdn/promise-semaphore': 4.0.1
       '@constl/bohr-db': 2.3.1(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@constl/interface': 1.0.6
+      '@constl/interface': 1.1.0
       '@constl/mandataire': 3.3.3
       '@constl/utils-ipa': 3.2.0
       '@e965/xlsx': 0.20.3
@@ -8585,6 +8554,7 @@ snapshots:
       '@libp2p/kad-dht': 16.4.11
       '@libp2p/keychain': 6.1.11
       '@libp2p/mdns': 12.0.38
+      '@libp2p/noise': 17.0.9
       '@libp2p/peer-collections': 7.0.34
       '@libp2p/peer-id': 6.0.19
       '@libp2p/ping': 3.1.19
@@ -8596,6 +8566,7 @@ snapshots:
       '@libp2p/webrtc': 7.0.5
       '@libp2p/websockets': 10.1.27(bufferutil@4.2.0)
       '@libp2p/webtransport': 6.0.46
+      '@libp2p/yamux': 8.0.9
       '@multiformats/mafmt': 12.1.6
       '@multiformats/multiaddr': 13.0.3
       '@multiformats/multiaddr-matcher': 3.0.2
@@ -8639,7 +8610,6 @@ snapshots:
       jszip: 3.10.2
       libp2p: 3.5.3
       lodash-es: 4.18.1
-      merge-options: 3.0.4
       multiformats: 14.0.8
       p-queue: 8.1.1
       p-retry: 8.0.1
@@ -8686,10 +8656,8 @@ snapshots:
       uint8arrays: 6.1.1
       wherearewe: 2.0.1
 
-  '@constl/utils-tests@2.3.4(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@constl/utils-tests@2.3.5(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
-      '@chainsafe/libp2p-noise': 17.0.0
-      '@chainsafe/libp2p-yamux': 8.0.1
       '@helia/bitswap': 4.0.20(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
       '@helia/libp2p': 2.1.5(bufferutil@4.2.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(bufferutil@4.2.0)(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
       '@ipld/dag-cbor': 11.0.0
@@ -8699,11 +8667,13 @@ snapshots:
       '@libp2p/gossipsub': 17.2.3
       '@libp2p/identify': 4.1.20
       '@libp2p/interface': 3.4.0
+      '@libp2p/noise': 17.0.9
       '@libp2p/peer-id': 6.0.19
       '@libp2p/ping': 3.1.19
       '@libp2p/utils': 7.4.7
       '@libp2p/webrtc': 7.0.5
       '@libp2p/websockets': 10.1.27(bufferutil@4.2.0)
+      '@libp2p/yamux': 8.0.9
       '@multiformats/multiaddr': 13.0.3
       '@multiformats/multiaddr-matcher': 3.0.2
       '@orbitdb/core': 4.0.1
