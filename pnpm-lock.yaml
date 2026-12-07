@@ -125,7 +125,7 @@ importers:
         version: 3.2.0
       keyv:
         specifier: ^6.0.0
-        version: 6.1.0
+        version: 6.2.0
       mocha:
         specifier: ^12.0.3
         version: 12.0.3
@@ -4913,8 +4913,8 @@ packages:
   keyv@5.6.0:
     resolution: {integrity: sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==}
 
-  keyv@6.1.0:
-    resolution: {integrity: sha512-0OO64DxKOITdyQljNCcO+vc+iyaPmm3OV5eKOWRxWCp3V0QnXenpqcKfjGjycNILUJNV+erm1ose6Hsgr1fNFA==}
+  keyv@6.2.0:
+    resolution: {integrity: sha512-stcmPgmJT57t6PEYcjgkYsNXz2f46tklCoT/fTTOR8MEEexWTbu836wYFHDXA5QbJPmYhcy8yAcJlbjEbLJkJw==}
     engines: {node: '>= 22.19.0'}
 
   kind-of@6.0.3:
@@ -14169,7 +14169,7 @@ snapshots:
     dependencies:
       '@keyv/serialize': 1.1.1
 
-  keyv@6.1.0:
+  keyv@6.2.0:
     dependencies:
       hookified: 3.2.0
 
