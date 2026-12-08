@@ -6,6 +6,7 @@ allowBuilds:
   esbuild: true
 
 minimumReleaseAgeExclude:
-  - '@constl/ipa@2.0.6 || 2.0.8'
+  - '@constl/ipa@2.0.6 || 2.0.8 || 2.0.9'
   - '@constl/utils-tests@2.3.2'
   - '@constl/mandataire@3.3.3'
+  - '@constl/interface@1.1.2'
