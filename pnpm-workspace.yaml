@@ -1,5 +1,6 @@
 allowBuilds:
   bufferutil: true
+  bun: true
   classic-level: true
   core-js: true
   deno: true
