@@ -9,13 +9,13 @@ importers:
   .:
     dependencies:
       '@constl/interface':
-        specifier: ^1.0.6
+        specifier: ^1.1.2
         version: 1.1.2
       '@constl/ipa':
-        specifier: ^2.0.9
-        version: 2.0.9(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: ^2.0.10
+        version: 2.0.10(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       axios:
-        specifier: ^1.21.1
+        specifier: ^1.22.0
         version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       bip39:
         specifier: ^3.1.2
@@ -64,10 +64,10 @@ importers:
         specifier: ^3.3.3
         version: 3.3.3
       '@constl/utils-tests':
-        specifier: ^2.3.4
+        specifier: ^2.3.5
         version: 2.3.5(bufferutil@4.2.0)(supports-color@10.2.2)
       '@eslint/js':
-        specifier: ^10.0.0
+        specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(supports-color@10.2.2))
       '@types/express':
         specifier: ^5.0.6
@@ -76,7 +76,7 @@ importers:
         specifier: ^10.0.10
         version: 10.0.10
       '@types/node':
-        specifier: ^26.0.0
+        specifier: ^26.6.11
         version: 26.6.11
       '@types/uuid':
         specifier: ^11.0.0
@@ -100,7 +100,7 @@ importers:
         specifier: ^0.28.2
         version: 0.28.2
       eslint:
-        specifier: ^10.0.0
+        specifier: ^10.16.0
         version: 10.16.0(supports-color@10.2.2)
       eslint-config-airbnb-base:
         specifier: ^15.0.0
@@ -115,25 +115,25 @@ importers:
         specifier: ^2.32.0
         version: 2.32.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1)(eslint@10.16.0(supports-color@10.2.2))(supports-color@10.2.2)
       eslint-plugin-n:
-        specifier: ^18.0.0
+        specifier: ^18.6.0
         version: 18.6.0(eslint@10.16.0(supports-color@10.2.2))(ts-declaration-location@1.0.7(typescript@5.9.3))(typescript@5.9.3)
       eslint-plugin-promise:
         specifier: ^7.3.0
         version: 7.3.0(eslint@10.16.0(supports-color@10.2.2))
       execa:
-        specifier: ^10.0.0
+        specifier: ^10.2.1
         version: 10.2.1
       genversion:
         specifier: ^3.2.0
         version: 3.2.0
       keyv:
-        specifier: ^6.0.0
+        specifier: ^6.1.0
         version: 6.1.0
       mocha:
         specifier: ^12.0.3
         version: 12.0.3
       prettier:
-        specifier: ^3.10.1
+        specifier: ^3.10.2
         version: 3.10.2
       rimraf:
         specifier: ^6.1.4
@@ -580,15 +580,15 @@ packages:
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
     engines: {node: '>=0.1.90'}
 
-  '@constl/bohr-db@2.3.1':
-    resolution: {integrity: sha512-fY01DbdMtdmvq3c9+PWDAD6I0eH8/dmBRAzbC32ZzLofxlNHLtkEWhVhpe7OUCW8WSy4llK5kskSR8pE7ZPfOQ==}
+  '@constl/bohr-db@2.3.2':
+    resolution: {integrity: sha512-6fFsNb6WS4UN6ppmay+TCD7y2VTPwJtRHcKezhl0RSo5vUSc8PHgCk6pcEi9K0LXiQPVoL49ucPJ6WUr/19O5w==}
 
   '@constl/interface@1.1.2':
     resolution: {integrity: sha512-XE/leQ9kJrR12shryt88L3mDQP4rpm2MSUPhwP0loVqYIhV/wIilpjMwF/1cSM1A5e6C1lZYzb1VK8zeJyWcKQ==}
     engines: {node: '>=20'}
 
-  '@constl/ipa@2.0.9':
-    resolution: {integrity: sha512-/YtZdvIiiAX2zTYfQqmAyJ/8GhCK4f6VPjL7SZSJCNpZHkeWug7e32pZ3VfMZusj/Ec20GtGZ9MisTve2UCVsg==}
+  '@constl/ipa@2.0.10':
+    resolution: {integrity: sha512-A4+HF4mnX1QU3h3s3y2cPg9M/vnp/IQMac5HyJ51MN1ltPsk9fgQFsPtC9u2IfXKYeYBMEM3jRmQx7e0db5bpg==}
     engines: {node: '>=20'}
 
   '@constl/mandataire@3.3.3':
@@ -1666,10 +1666,6 @@ packages:
 
   '@orbitdb/core-types@2.0.0':
     resolution: {integrity: sha512-iCSmXrbElVEN8qkqA2DbTdzM66z8dc5BllxHFLT6TxYguXoBdzf1TyYOpi7OVflD/YWi1AiWen01UdamAVaGlw==}
-
-  '@orbitdb/core@4.0.0':
-    resolution: {integrity: sha512-JPnoVzNYxJ8XxjXVzkuVOK/eLzz5xGzRHhPJaUdDhWwBDqvQkpks7bxL4qiA+HswN7EgyC6u20WIt62fRU9wDg==}
-    engines: {node: '>=22.0.0'}
 
   '@orbitdb/core@4.0.3':
     resolution: {integrity: sha512-boYGjV68pDr4+I4hPFL07A//tTPYcH53JDx9quW0dcwBIT7vGXI+0wgLgOpKz4ZAuzBRb+d+zmqPk5Yr88yT7g==}
@@ -8183,9 +8179,9 @@ snapshots:
 
   '@colors/colors@1.5.0': {}
 
-  '@constl/bohr-db@2.3.1(bufferutil@4.2.0)(supports-color@10.2.2)':
+  '@constl/bohr-db@2.3.2(bufferutil@4.2.0)(supports-color@10.2.2)':
     dependencies:
-      '@orbitdb/core': 4.0.0
+      '@orbitdb/core': 4.0.3
       '@orbitdb/core-types': 2.0.0(bufferutil@4.2.0)(supports-color@10.2.2)
       '@orbitdb/feed-db': 2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)
       '@orbitdb/nested-db': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
@@ -8207,10 +8203,10 @@ snapshots:
     dependencies:
       genversion: 3.2.0
 
-  '@constl/ipa@2.0.9(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@constl/ipa@2.0.10(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@chriscdn/promise-semaphore': 4.0.2
-      '@constl/bohr-db': 2.3.1(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@constl/bohr-db': 2.3.2(bufferutil@4.2.0)(supports-color@10.2.2)
       '@constl/interface': 1.1.2
       '@constl/mandataire': 3.3.3
       '@constl/utils-ipa': 3.2.0
@@ -8253,7 +8249,7 @@ snapshots:
       '@multiformats/multiaddr': 13.0.3
       '@multiformats/multiaddr-matcher': 3.0.2
       '@noble/hashes': 2.5.0
-      '@orbitdb/core': 4.0.0
+      '@orbitdb/core': 4.0.3
       '@orbitdb/feed-db': 2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)
       '@orbitdb/nested-db': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       '@orbitdb/ordered-keyvalue-db': 2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)
@@ -9869,19 +9865,6 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@orbitdb/core@4.0.0':
-    dependencies:
-      '@ipld/dag-cbor': 9.2.7
-      '@libp2p/crypto': 5.2.1
-      any-signal: 4.2.0
-      it-pipe: 3.0.1
-      level: 10.0.0
-      lru: 3.1.0
-      multiformats: 13.4.2
-      p-queue: 8.1.1
-      timeout-abort-controller: 3.0.0
-      uint8arrays: 5.1.1
-
   '@orbitdb/core@4.0.3':
     dependencies:
       '@ipld/dag-cbor': 9.2.7
@@ -9910,7 +9893,7 @@ snapshots:
   '@orbitdb/nested-db@2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)':
     dependencies:
       '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
-      '@orbitdb/core': 4.0.0
+      '@orbitdb/core': 4.0.3
       helia: 7.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       it-all: 3.0.11
       tiny-typed-emitter: 2.1.0
@@ -9923,7 +9906,7 @@ snapshots:
 
   '@orbitdb/ordered-keyvalue-db@2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)':
     dependencies:
-      '@orbitdb/core': 4.0.0
+      '@orbitdb/core': 4.0.3
       helia: 7.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
       it-all: 3.0.11
       tiny-typed-emitter: 2.1.0
