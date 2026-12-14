@@ -603,9 +603,6 @@ packages:
     resolution: {integrity: sha512-6rvM5Oz3BURH+Sa6hez45i/l5vU1uGmOBcL74nroU2Gwh8faYbopEXeU1eN0fzdgsKnZAcj4g+mUGBXIt+oA1g==}
     engines: {node: '>=20'}
 
-  '@constl/mandataire@3.3.4':
-    resolution: {integrity: sha512-er4tZGwYTaIT+nVeFeemIYbR4I+JC0pBDhzI37K023wF0f1QAsb4KqYfU8FqPKJBIE4kdb2hF9DBJXSiMb78Ww==}
-
   '@constl/mandataire@3.3.5':
     resolution: {integrity: sha512-JnBAF9D5+hOOFhN3Hx6dXk2gj43JkJi1wxxKuvmGwyRt/Mt+yEhaG04osQSttnIt8mzTUNTlMJMNPNJLxBn1tQ==}
 
@@ -8134,7 +8131,7 @@ snapshots:
       '@chriscdn/promise-semaphore': 4.0.2
       '@constl/bohr-db': 2.3.2(bufferutil@4.2.0)(supports-color@10.2.2)
       '@constl/interface': 1.1.2
-      '@constl/mandataire': 3.3.4
+      '@constl/mandataire': 3.3.5
       '@constl/utils-ipa': 3.2.0
       '@e965/xlsx': 0.20.3
       '@helia/bitswap': 4.0.22(bufferutil@4.2.0)(supports-color@10.2.2)
@@ -8234,13 +8231,6 @@ snapshots:
       - react-native-webrtc
       - supports-color
       - utf-8-validate
-
-  '@constl/mandataire@3.3.4':
-    dependencies:
-      '@chriscdn/promise-semaphore': 4.0.2
-      events: 3.3.0
-      tiny-typed-emitter: 2.1.0
-      uuid: 14.0.3
 
   '@constl/mandataire@3.3.5':
     dependencies:
