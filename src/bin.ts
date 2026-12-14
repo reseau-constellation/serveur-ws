@@ -14,8 +14,8 @@ import {
 } from "@constl/ipa";
 import type { ConnexionCompte } from "@constl/interface/réseau";
 
-import { lancerServeur } from "./serveur.js";
-import { type MessageBinaire, PRÉFIX_MACHINE } from "./const.js";
+import { lancerServeur } from "./serveur.ts";
+import { type MessageBinaire, PRÉFIX_MACHINE } from "./const.ts";
 import type { Oublier } from "@constl/interface";
 
 process.on("unhandledRejection", (reason, _p) => {

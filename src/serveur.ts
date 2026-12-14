@@ -13,7 +13,7 @@ import {
 
 import { Constellation, type OptionsConstellation } from "@constl/ipa";
 
-import { attacherIpa } from "./ipa.js";
+import { attacherIpa } from "./ipa.ts";
 import type { EnveloppeAppli } from "@constl/mandataire";
 import type { Oublier } from "@constl/interface";
 import type { ServeurWs } from "./types.ts";
