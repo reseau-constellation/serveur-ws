@@ -9,6 +9,10 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@constl/ipa@2.0.12'
   - '@constl/utils-tests@2.3.2'
-  - '@constl/mandataire@3.3.4'
+  - '@constl/mandataire@3.3.5'
   - '@constl/interface@1.1.2'
   - '@constl/bohr-db@2.3.2'
+
+catalog:
+  typescript: npm:@typescript/typescript6@~6.0.0
+  'typescript-7': npm:typescript@~7.0.0
