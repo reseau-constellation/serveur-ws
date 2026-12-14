@@ -5,16 +5,13 @@ allowBuilds:
   core-js: true
   deno: true
   esbuild: true
-
+  platform-folders: true
 minimumReleaseAgeExclude:
-  - '@constl/ipa@2.0.12'
+  - '@constl/ipa@2.0.12 || 2.0.13'
   - '@constl/utils-tests@2.3.2'
   - '@constl/mandataire@3.3.5'
   - '@constl/interface@1.1.2'
   - '@constl/bohr-db@2.3.2'
-
-overrides:
-  "@constl/mandataire": "^3.3.5"
 
 catalog:
   typescript: npm:@typescript/typescript6@~6.0.0
