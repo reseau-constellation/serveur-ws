@@ -17,7 +17,7 @@ import {
   version,
   type MessageBinaire,
   PRÉFIX_MACHINE,
-} from "../src/index.js";
+} from "../src/index.ts";
 import { expect } from "aegir/chai";
 import type { Oublier, TraducsTexte } from "@constl/interface";
 import type {
