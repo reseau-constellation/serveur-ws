@@ -21,8 +21,8 @@ importers:
         specifier: ^1.1.2
         version: 1.1.2
       '@constl/ipa':
-        specifier: ^2.0.13
-        version: 2.0.13(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: ^2.0.14
+        version: 2.0.14(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       axios:
         specifier: ^1.22.0
         version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
@@ -599,8 +599,8 @@ packages:
     resolution: {integrity: sha512-XE/leQ9kJrR12shryt88L3mDQP4rpm2MSUPhwP0loVqYIhV/wIilpjMwF/1cSM1A5e6C1lZYzb1VK8zeJyWcKQ==}
     engines: {node: '>=20'}
 
-  '@constl/ipa@2.0.13':
-    resolution: {integrity: sha512-SkdiYiPq7/Dul91nT8BuNG7d/8AKjSMHc8stOUQlDQ3Yopz8XdEyxeUq7Tesdh8hQlWAAjtqwLKFeBk38hg0JQ==}
+  '@constl/ipa@2.0.14':
+    resolution: {integrity: sha512-HNnTml/IuqTXAjPZbxk4JLgl0IEBlSfg/QFBIgSTYW4FaHfuFOZgNV8gLF/D8m66rOFT5jfWFgMJXTmzzYW82Q==}
     engines: {node: '>=20'}
 
   '@constl/mandataire@3.3.5':
@@ -8272,7 +8272,7 @@ snapshots:
     dependencies:
       genversion: 3.2.0
 
-  '@constl/ipa@2.0.13(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@constl/ipa@2.0.14(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@chriscdn/promise-semaphore': 4.0.2
       '@constl/bohr-db': 2.3.2(bufferutil@4.2.0)(supports-color@10.2.2)
@@ -8298,6 +8298,7 @@ snapshots:
       '@libp2p/gossipsub': 17.2.6
       '@libp2p/http': 2.0.6
       '@libp2p/identify': 4.1.21
+      '@libp2p/interface': 3.4.0
       '@libp2p/kad-dht': 16.4.14
       '@libp2p/keychain': 6.1.11
       '@libp2p/mdns': 12.0.41
@@ -8347,6 +8348,7 @@ snapshots:
       helia: 7.2.1(bufferutil@4.2.0)(supports-color@10.2.2)
       indexed-db-stream: 1.0.0
       interface-blockstore: 7.0.1
+      interface-datastore: 10.0.1
       it-drain: 3.0.12
       it-length-prefixed: 11.0.1
       it-length-prefixed-stream: 3.0.1
