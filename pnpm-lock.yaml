@@ -23,6 +23,9 @@ importers:
       '@constl/ipa':
         specifier: ^2.0.14
         version: 2.0.14(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      '@constl/mandataire':
+        specifier: ^3.3.5
+        version: 3.3.5
       axios:
         specifier: ^1.22.0
         version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
@@ -69,9 +72,6 @@ importers:
         specifier: ^18.2.1
         version: 18.2.1
     devDependencies:
-      '@constl/mandataire':
-        specifier: ^3.3.5
-        version: 3.3.5
       '@constl/utils-tests':
         specifier: ^2.3.5
         version: 2.3.5(bufferutil@4.2.0)(supports-color@10.2.2)
@@ -135,9 +135,6 @@ importers:
       genversion:
         specifier: ^3.2.0
         version: 3.2.0
-      keyv:
-        specifier: ^6.2.0
-        version: 6.2.0
       mocha:
         specifier: ^12.0.3
         version: 12.0.3
@@ -4346,10 +4343,6 @@ packages:
   hookified@2.2.0:
     resolution: {integrity: sha512-p/LgFzRN5FeoD3DLS6bkUapeye6E4SI6yJs6KetENd18S+FBthqYq2amJUWpt5z0EQwwHemidjY5OqJGEKm5uA==}
 
-  hookified@3.3.0:
-    resolution: {integrity: sha512-7itCHBx6OrPuJRWo+0DpqQUg5D065a+njwbfZnjg6+Hkhvrsgbo5B9ZLRVn6EaAIzy94pqPp9YuOPPtfQsBg0Q==}
-    engines: {node: '>=22.18.0'}
-
   hosted-git-info@2.8.9:
     resolution: {integrity: sha512-mxIDAb9Lsm6DoOJ7xH+5+X4y1LU/4Hi50L9C5sIswK3JzULS4bwk1FvjdBgvYR4bzT4tuUQiC15FE2f5HbLvYw==}
 
@@ -5015,10 +5008,6 @@ packages:
 
   keyv@5.6.0:
     resolution: {integrity: sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==}
-
-  keyv@6.2.0:
-    resolution: {integrity: sha512-stcmPgmJT57t6PEYcjgkYsNXz2f46tklCoT/fTTOR8MEEexWTbu836wYFHDXA5QbJPmYhcy8yAcJlbjEbLJkJw==}
-    engines: {node: '>= 22.19.0'}
 
   kind-of@6.0.3:
     resolution: {integrity: sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==}
@@ -13534,8 +13523,6 @@ snapshots:
 
   hookified@2.2.0: {}
 
-  hookified@3.3.0: {}
-
   hosted-git-info@2.8.9: {}
 
   hosted-git-info@4.1.0:
@@ -14220,10 +14207,6 @@ snapshots:
   keyv@5.6.0:
     dependencies:
       '@keyv/serialize': 1.1.1
-
-  keyv@6.2.0:
-    dependencies:
-      hookified: 3.3.0
 
   kind-of@6.0.3: {}
 
