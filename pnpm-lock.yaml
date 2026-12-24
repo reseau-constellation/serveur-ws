@@ -28,7 +28,7 @@ importers:
         version: 3.3.5
       axios:
         specifier: ^1.22.0
-        version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       bip39:
         specifier: ^3.1.2
         version: 3.1.2
@@ -2724,8 +2724,8 @@ packages:
   average@0.0.1:
     resolution: {integrity: sha512-rnSkP7Xnbxz3cKEHscefV2Uu6GdlDrCCameNIbzM8c3zCMTigfndi1NuOxuks4fK3ZC/FtXLIS3Y8f7N70ZBmQ==}
 
-  axios@1.22.0:
-    resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
+  axios@1.23.0:
+    resolution: {integrity: sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==}
 
   babel-plugin-polyfill-corejs2@0.4.17:
     resolution: {integrity: sha512-aTyf30K/rqAsNwN76zYrdtx8obu0E4KoUME29B1xj+B3WxgvWkp943vYQ+z8Mv3lw9xHXMHpvSPOBxzAkIa94w==}
@@ -8373,7 +8373,7 @@ snapshots:
       ajv: 8.20.0
       any-signal: 4.2.0
       approx-string-match: 2.0.3
-      axios: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      axios: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       blockstore-fs: 4.0.1
       blockstore-idb: 4.0.1
       browser-fs-access: 0.39.0
@@ -11048,7 +11048,7 @@ snapshots:
     dependencies:
       '@peculiar/x509': 1.14.3
       asn1js: 3.1.0
-      axios: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      axios: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       debug: 4.4.3(supports-color@10.2.2)
       node-forge: 1.4.4
     transitivePeerDependencies:
@@ -11391,7 +11391,7 @@ snapshots:
 
   average@0.0.1: {}
 
-  axios@1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
+  axios@1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       follow-redirects: 1.16.3(debug@4.4.3(supports-color@10.2.2))
       form-data: 4.0.7
