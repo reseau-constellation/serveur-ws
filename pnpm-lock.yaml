@@ -22,7 +22,7 @@ importers:
         version: 1.1.2
       '@constl/ipa':
         specifier: ^2.0.14
-        version: 2.0.15(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 2.0.15(bufferutil@4.3.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       '@constl/mandataire':
         specifier: ^3.3.5
         version: 3.3.5
@@ -34,7 +34,7 @@ importers:
         version: 3.1.2
       bufferutil:
         specifier: ^4.2.0
-        version: 4.2.0
+        version: 4.3.0
       chalk:
         specifier: ^6.0.1
         version: 6.0.1
@@ -49,7 +49,7 @@ importers:
         version: 2.0.0
       isomorphic-ws:
         specifier: ^5.0.0
-        version: 5.0.0(ws@8.23.4(bufferutil@4.2.0))
+        version: 5.0.0(ws@8.23.4(bufferutil@4.3.0))
       it-drain:
         specifier: ^3.0.12
         version: 3.0.12
@@ -67,14 +67,14 @@ importers:
         version: 14.0.3
       ws:
         specifier: ^8.23.2
-        version: 8.23.4(bufferutil@4.2.0)
+        version: 8.23.4(bufferutil@4.3.0)
       yargs:
         specifier: ^18.2.1
         version: 18.2.1
     devDependencies:
       '@constl/utils-tests':
         specifier: ^2.3.5
-        version: 2.3.5(bufferutil@4.2.0)(supports-color@10.2.2)
+        version: 2.3.5(bufferutil@4.3.0)(supports-color@10.2.2)
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(supports-color@10.2.2))
@@ -2878,8 +2878,8 @@ packages:
   buffer@6.0.3:
     resolution: {integrity: sha512-FTiCpNxtwiZZHEZbcbTIcZjERVICn9yq/pDFkTl95/AxzD1naBctN7YO68riM/gLSDY7sdrMby8hofADYuuqOA==}
 
-  bufferutil@4.2.0:
-    resolution: {integrity: sha512-gyy58jET9kst2IGyBKb96a4Y2bPGTHXGyCd0/1eqIV3hr1Sz3VxtA8n7bXh8fLIuE2K6Z0Upax5a5Msx+HU1IQ==}
+  bufferutil@4.3.0:
+    resolution: {integrity: sha512-EwE0k1whEPu7R2PN5r6HW0MCNTYTeEc2comaQz5CcigOGapqNUfvdW2gdj48GhUOsFw+3jSo8Ofg42jRhlMMSg==}
     engines: {node: '>=6.14.2'}
 
   bun@1.4.5:
@@ -8294,17 +8294,17 @@ snapshots:
 
   '@colors/colors@1.5.0': {}
 
-  '@constl/bohr-db@2.3.2(bufferutil@4.2.0)(supports-color@10.2.2)':
+  '@constl/bohr-db@2.3.2(bufferutil@4.3.0)(supports-color@10.2.2)':
     dependencies:
       '@orbitdb/core': 4.0.4
-      '@orbitdb/core-types': 2.0.0(bufferutil@4.2.0)(supports-color@10.2.2)
-      '@orbitdb/feed-db': 2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)
-      '@orbitdb/nested-db': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
-      '@orbitdb/ordered-keyvalue-db': 2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)
-      '@orbitdb/set-db': 2.2.2(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@orbitdb/core-types': 2.0.0(bufferutil@4.3.0)(supports-color@10.2.2)
+      '@orbitdb/feed-db': 2.0.1(bufferutil@4.3.0)(supports-color@10.2.2)
+      '@orbitdb/nested-db': 2.2.0(bufferutil@4.3.0)(supports-color@10.2.2)
+      '@orbitdb/ordered-keyvalue-db': 2.0.1(bufferutil@4.3.0)(supports-color@10.2.2)
+      '@orbitdb/set-db': 2.2.2(bufferutil@4.3.0)(supports-color@10.2.2)
       ajv: 8.20.0
       events: 3.3.0
-      helia: 7.2.1(bufferutil@4.2.0)(supports-color@10.2.2)
+      helia: 7.2.1(bufferutil@4.3.0)(supports-color@10.2.2)
       multiformats: 14.0.8
       ts-deepmerge: 8.0.0
       uuid: 14.0.3
@@ -8318,18 +8318,18 @@ snapshots:
     dependencies:
       genversion: 3.2.0
 
-  '@constl/ipa@2.0.15(bufferutil@4.2.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@constl/ipa@2.0.15(bufferutil@4.3.0)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@chriscdn/promise-semaphore': 4.0.2
-      '@constl/bohr-db': 2.3.2(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@constl/bohr-db': 2.3.2(bufferutil@4.3.0)(supports-color@10.2.2)
       '@constl/interface': 1.1.2
       '@constl/mandataire': 3.3.5
       '@constl/utils-ipa': 3.2.0
       '@e965/xlsx': 0.20.3
-      '@helia/bitswap': 4.0.22(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/bitswap': 4.0.22(bufferutil@4.3.0)(supports-color@10.2.2)
       '@helia/delegated-routing-client': 1.0.7
       '@helia/delegated-routing-v1-http-api-client': 9.0.3
-      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.0(bufferutil@4.3.0)(supports-color@10.2.2)
       '@helia/unixfs': 8.0.9(supports-color@10.2.2)
       '@hexagon/base64': 2.0.4
       '@ipld/dag-cbor': 11.0.0
@@ -8358,7 +8358,7 @@ snapshots:
       '@libp2p/upnp-nat': 4.0.35
       '@libp2p/utils': 7.4.7
       '@libp2p/webrtc': 8.0.2
-      '@libp2p/websockets': 10.1.29(bufferutil@4.2.0)
+      '@libp2p/websockets': 10.1.29(bufferutil@4.3.0)
       '@libp2p/webtransport': 6.0.50
       '@libp2p/yamux': 8.0.13
       '@multiformats/mafmt': 12.1.6
@@ -8366,10 +8366,10 @@ snapshots:
       '@multiformats/multiaddr-matcher': 3.0.2
       '@noble/hashes': 2.5.0
       '@orbitdb/core': 4.0.4
-      '@orbitdb/feed-db': 2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)
-      '@orbitdb/nested-db': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
-      '@orbitdb/ordered-keyvalue-db': 2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)
-      '@orbitdb/set-db': 2.2.2(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@orbitdb/feed-db': 2.0.1(bufferutil@4.3.0)(supports-color@10.2.2)
+      '@orbitdb/nested-db': 2.2.0(bufferutil@4.3.0)(supports-color@10.2.2)
+      '@orbitdb/ordered-keyvalue-db': 2.0.1(bufferutil@4.3.0)(supports-color@10.2.2)
+      '@orbitdb/set-db': 2.2.2(bufferutil@4.3.0)(supports-color@10.2.2)
       ajv: 8.20.0
       any-signal: 4.2.0
       approx-string-match: 2.0.3
@@ -8390,7 +8390,7 @@ snapshots:
       file-saver: 2.0.5
       genversion: 3.2.0
       geojson-validation: 1.0.2
-      helia: 7.2.1(bufferutil@4.2.0)(supports-color@10.2.2)
+      helia: 7.2.1(bufferutil@4.3.0)(supports-color@10.2.2)
       indexed-db-stream: 1.0.0
       interface-blockstore: 7.0.1
       interface-datastore: 10.0.1
@@ -8450,10 +8450,10 @@ snapshots:
       uint8arrays: 6.1.1
       wherearewe: 2.0.1
 
-  '@constl/utils-tests@2.3.5(bufferutil@4.2.0)(supports-color@10.2.2)':
+  '@constl/utils-tests@2.3.5(bufferutil@4.3.0)(supports-color@10.2.2)':
     dependencies:
-      '@helia/bitswap': 4.0.22(bufferutil@4.2.0)(supports-color@10.2.2)
-      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/bitswap': 4.0.22(bufferutil@4.3.0)(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.0(bufferutil@4.3.0)(supports-color@10.2.2)
       '@ipld/dag-cbor': 11.0.0
       '@ipld/dag-json': 12.0.0
       '@libp2p/circuit-relay-v2': 4.2.20
@@ -8466,7 +8466,7 @@ snapshots:
       '@libp2p/ping': 3.1.20
       '@libp2p/utils': 7.4.7
       '@libp2p/webrtc': 7.0.6
-      '@libp2p/websockets': 10.1.29(bufferutil@4.2.0)
+      '@libp2p/websockets': 10.1.29(bufferutil@4.3.0)
       '@libp2p/yamux': 8.0.12
       '@multiformats/multiaddr': 13.0.3
       '@multiformats/multiaddr-matcher': 3.0.2
@@ -8482,7 +8482,7 @@ snapshots:
       datastore-idb: 5.0.1
       events: 3.3.0
       genversion: 3.2.0
-      helia: 7.2.1(bufferutil@4.2.0)(supports-color@10.2.2)
+      helia: 7.2.1(bufferutil@4.3.0)(supports-color@10.2.2)
       interface-blockstore: 7.0.1
       interface-datastore: 10.0.1
       libp2p: 3.5.6
@@ -9031,10 +9031,10 @@ snapshots:
       '@shikijs/types': 3.23.0
       '@shikijs/vscode-textmate': 10.1.0
 
-  '@helia/bitswap@4.0.22(bufferutil@4.2.0)(supports-color@10.2.2)':
+  '@helia/bitswap@4.0.22(bufferutil@4.3.0)(supports-color@10.2.2)':
     dependencies:
       '@helia/interface': 7.1.2
-      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.0(bufferutil@4.3.0)(supports-color@10.2.2)
       '@helia/utils': 3.0.8
       '@libp2p/interface': 3.4.0
       '@libp2p/logger': 6.2.17
@@ -9119,7 +9119,7 @@ snapshots:
       multiformats: 14.0.8
       progress-events: 1.1.0
 
-  '@helia/libp2p@2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)':
+  '@helia/libp2p@2.2.0(bufferutil@4.3.0)(supports-color@10.2.2)':
     dependencies:
       '@helia/delegated-routing-client': 1.0.7
       '@helia/delegated-routing-v1-http-api-client': 9.0.3
@@ -9144,7 +9144,7 @@ snapshots:
       '@libp2p/tls': 3.1.17
       '@libp2p/upnp-nat': 4.0.35
       '@libp2p/webrtc': 7.0.6
-      '@libp2p/websockets': 10.1.29(bufferutil@4.2.0)
+      '@libp2p/websockets': 10.1.29(bufferutil@4.3.0)
       '@libp2p/yamux': 8.0.13
       '@multiformats/multiaddr': 13.0.3
       it-foreach: 2.1.7
@@ -9849,7 +9849,7 @@ snapshots:
       uint8arraylist: 3.0.2
       uint8arrays: 6.1.1
 
-  '@libp2p/websockets@10.1.29(bufferutil@4.2.0)':
+  '@libp2p/websockets@10.1.29(bufferutil@4.3.0)':
     dependencies:
       '@libp2p/interface': 3.4.0
       '@libp2p/utils': 7.4.7
@@ -9861,7 +9861,7 @@ snapshots:
       progress-events: 1.1.0
       uint8arraylist: 3.0.2
       uint8arrays: 6.1.1
-      ws: 8.23.4(bufferutil@4.2.0)
+      ws: 8.23.4(bufferutil@4.3.0)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -10138,9 +10138,9 @@ snapshots:
     dependencies:
       '@octokit/openapi-types': 29.0.1
 
-  '@orbitdb/core-types@2.0.0(bufferutil@4.2.0)(supports-color@10.2.2)':
+  '@orbitdb/core-types@2.0.0(bufferutil@4.3.0)(supports-color@10.2.2)':
     dependencies:
-      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.0(bufferutil@4.3.0)(supports-color@10.2.2)
       '@libp2p/interface': 3.4.0
       multiformats: 14.0.8
       tiny-typed-emitter: 2.1.0
@@ -10162,11 +10162,11 @@ snapshots:
       timeout-abort-controller: 3.0.0
       uint8arrays: 6.1.1
 
-  '@orbitdb/feed-db@2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)':
+  '@orbitdb/feed-db@2.0.1(bufferutil@4.3.0)(supports-color@10.2.2)':
     dependencies:
-      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.0(bufferutil@4.3.0)(supports-color@10.2.2)
       '@orbitdb/core': 4.0.4
-      helia: 7.2.1(bufferutil@4.2.0)(supports-color@10.2.2)
+      helia: 7.2.1(bufferutil@4.3.0)(supports-color@10.2.2)
       tiny-typed-emitter: 2.1.0
     transitivePeerDependencies:
       - bufferutil
@@ -10174,11 +10174,11 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@orbitdb/nested-db@2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)':
+  '@orbitdb/nested-db@2.2.0(bufferutil@4.3.0)(supports-color@10.2.2)':
     dependencies:
-      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.0(bufferutil@4.3.0)(supports-color@10.2.2)
       '@orbitdb/core': 4.0.4
-      helia: 7.2.1(bufferutil@4.2.0)(supports-color@10.2.2)
+      helia: 7.2.1(bufferutil@4.3.0)(supports-color@10.2.2)
       it-all: 3.0.11
       tiny-typed-emitter: 2.1.0
       ts-deepmerge: 7.0.3
@@ -10188,10 +10188,10 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@orbitdb/ordered-keyvalue-db@2.0.1(bufferutil@4.2.0)(supports-color@10.2.2)':
+  '@orbitdb/ordered-keyvalue-db@2.0.1(bufferutil@4.3.0)(supports-color@10.2.2)':
     dependencies:
       '@orbitdb/core': 4.0.4
-      helia: 7.2.1(bufferutil@4.2.0)(supports-color@10.2.2)
+      helia: 7.2.1(bufferutil@4.3.0)(supports-color@10.2.2)
       it-all: 3.0.11
       tiny-typed-emitter: 2.1.0
     transitivePeerDependencies:
@@ -10200,10 +10200,10 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@orbitdb/set-db@2.2.2(bufferutil@4.2.0)(supports-color@10.2.2)':
+  '@orbitdb/set-db@2.2.2(bufferutil@4.3.0)(supports-color@10.2.2)':
     dependencies:
       '@orbitdb/core': 4.0.4
-      helia: 7.2.1(bufferutil@4.2.0)(supports-color@10.2.2)
+      helia: 7.2.1(bufferutil@4.3.0)(supports-color@10.2.2)
       tiny-typed-emitter: 2.1.0
     transitivePeerDependencies:
       - bufferutil
@@ -11625,7 +11625,7 @@ snapshots:
       base64-js: 1.5.1
       ieee754: 1.2.1
 
-  bufferutil@4.2.0:
+  bufferutil@4.3.0:
     dependencies:
       node-gyp-build: 4.8.4
 
@@ -13623,12 +13623,12 @@ snapshots:
 
   he@1.2.0: {}
 
-  helia@7.2.1(bufferutil@4.2.0)(supports-color@10.2.2):
+  helia@7.2.1(bufferutil@4.3.0)(supports-color@10.2.2):
     dependencies:
-      '@helia/bitswap': 4.0.22(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/bitswap': 4.0.22(bufferutil@4.3.0)(supports-color@10.2.2)
       '@helia/http': 4.1.1
       '@helia/interface': 7.1.2
-      '@helia/libp2p': 2.2.0(bufferutil@4.2.0)(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.0(bufferutil@4.3.0)(supports-color@10.2.2)
       '@helia/utils': 3.0.8
       '@ipld/dag-cbor': 11.0.0
       '@ipld/dag-json': 12.0.0
@@ -14092,9 +14092,9 @@ snapshots:
 
   isexe@3.1.5: {}
 
-  isomorphic-ws@5.0.0(ws@8.23.4(bufferutil@4.2.0)):
+  isomorphic-ws@5.0.0(ws@8.23.4(bufferutil@4.3.0)):
     dependencies:
-      ws: 8.23.4(bufferutil@4.2.0)
+      ws: 8.23.4(bufferutil@4.3.0)
 
   isstream@0.1.2: {}
 
@@ -17479,9 +17479,9 @@ snapshots:
       signal-exit: 3.0.7
       typedarray-to-buffer: 3.1.5
 
-  ws@8.23.4(bufferutil@4.2.0):
+  ws@8.23.4(bufferutil@4.3.0):
     optionalDependencies:
-      bufferutil: 4.2.0
+      bufferutil: 4.3.0
 
   xdg-basedir@5.1.0: {}
 
